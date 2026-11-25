@@ -10,6 +10,34 @@ n->suivant=NULL;
 n->age=0;
 return n;
 }
+Chainon* insertionCroissante(Chainon* pliste, int age){
+    Chainon* n = creationChainon(age);
+    if(pliste == NULL){
+        return n;
+    }
+
+    if(pliste->age > age){
+        n->suivant = pliste;
+        return n;
+    }
+    if(pliste->age == age){
+        return pliste;
+    }
+
+    Chainon* p = pliste;
+    while(p->suivant != NULL && p->suivant->age < age){
+        if(p->suivant->age == age){
+            return pliste;
+        }
+        pliste = p->suivant;
+    }
+    n->suivant = pliste->suivant;
+    p->suivant = n;
+
+    return pliste;
+}
+
+
 
 int main(){
 FILE*f = fopen("cy_crash_tech_big_shuffled.csv","r");
