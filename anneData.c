@@ -1,6 +1,4 @@
-#include <stdio.h>
-#include <stdlib.h>
-
+#include "anneData.h"
 
 typedef struct{
     int nb_crash;
