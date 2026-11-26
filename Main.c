@@ -1,11 +1,35 @@
-#include "age_data.h"
+#include<stdlib.h>
+#include<stdio.h>
+
+typedef struct{
+    int h_pieton;  
+    int f_pieton;
+    int h_passager;
+    int h_conducteur;
+    int f_passager;
+    int f_conducteur;
+    int nd;   
+}Age;
+
+typedef struct chainon{
+    Age data;
+    struct chainon *suivant;
+    int age;
+}Chainon;
 
 Chainon *creationChainon(int age){
 Chainon *n = malloc(sizeof(Chainon));
     if(n == NULL){
         exit(1);
     }
-    n->data={0};
+    n->data.h_pieton = 0;
+    n->data.f_pieton = 0;
+    n->data.h_passager =0;
+    n->data.h_conducteur = 0;
+    n->data.f_passager = 0;
+    n->data.f_conducteur = 0;
+    n->data.nd = 0;
+
     n->suivant=NULL;
     n->age= age;
     
@@ -22,7 +46,7 @@ Chainon* insertionCroissante(Chainon** pliste, int age){
         n->suivant = *pliste;
         *pliste = n;
         return *pliste;
-    } else if(*(pliste)->age == age){
+    } else if((*pliste)->age == age){
         return *pliste;
     }
 
@@ -42,6 +66,14 @@ Chainon* insertionCroissante(Chainon** pliste, int age){
 
 }
 
+void afficherChainon(Chainon* pliste){
+    Chainon* p = pliste;
+    while(p!=NULL){
+        printf("Age : %d  ----- %d\n", p->age,p->data.h_conducteur);
+        p = p->suivant;
+    }
+    return;
+}
 
 
 int main(){
@@ -54,11 +86,11 @@ int main(){
     int type;
     int genre;
     int naissance;
-    int temp;
+    int temps;
     int annee;
     Chainon* pliste=NULL;
 
-    fgets(temps,999,f);
+    fgets(tmp,999,f);
     while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee,&tmp,&tmp,&tmp,&type,&tmp,&genre,&naissance,&tmp)==9){
        
        Chainon* n = insertionCroissante(&pliste,annee-naissance);
@@ -69,38 +101,42 @@ int main(){
             n->data.h_passager++;
         } else if(type==3){
             n->data.h_pieton++;
-        } else if(1>type || 3<type){
-            printf("ton document est érroné.");
-        }
+        } 
         
         } else if(genre==2){
             if(type==1){
-                n->data.f_conducteur++
+                n->data.f_conducteur++;
             }
             else if(type==2){
-                n->data.f_passager++
+                n->data.f_passager++;
             }
             else if(type==3){
-                n->data.f_pieton++
-            }
-            else if(1>type || 3<type){
-                printf("ton document est érroné.");
+                n->data.f_pieton++;
             }
             
+            
         } else {
-            nd++;
+            n->data.nd++;
         }
      }
+
+
+
+
+
+
+
+    afficherChainon(pliste);
+    return 0;
 }
 
-
-
-int deroulement=0;
+/*int deroulement=1;
 int choix0=0;
 int choix1=0;
 int choix2=0;
 int tmp;
 int age_max=0;
+
  while(deroulement){
     do{
             printf("Souhaitez vous consulter les statistiques d'un âge ? (Y/N) : ");
@@ -129,5 +165,4 @@ else {
             printf("\nSortie du programme");
             deroulement = 0;
         }
-}
-return 0;
+}*/
