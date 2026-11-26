@@ -1,95 +1,100 @@
 #include "age_data.h"
 
 Chainon *creationChainon(int age){
-Chainon *n=malloc(sizeof(Chainon));
-if(n==NULL){
-    exit(1);
-}
-n->data={0};
-n->suivant=NULL;
-n->age=0;
-return n;
+Chainon *n = malloc(sizeof(Chainon));
+    if(n == NULL){
+        exit(1);
+    }
+    n->data={0};
+    n->suivant=NULL;
+    n->age= age;
+    
+    return n;
 }
 
-int main(){
-FILE*f = fopen("cy_crash_tech_big_shuffled.csv","r");
-if(f == NULL){
-    printf("erreur");
-    exit(1);
-}
-char tmp[1000];
-int type;
-int genre;
-int naissance;
-int temp;
-int annee;
-Chainon* pliste=NULL;
+Chainon* insertionCroissante(Chainon** pliste, int age){
+    if(*pliste == NULL){
+        *pliste = creationChainon(age);
+        return *pliste;
+    }
+    if((*pliste)->age > age){
+        Chainon* n = creationChainon(age);
+        n->suivant = *pliste;
+        *pliste = n;
+        return *pliste;
+    } else if(*(pliste)->age == age){
+        return *pliste;
+    }
 
-Chainon* insertionCroissante(Chainon* pliste, int age){
+    Chainon* p = *pliste;
+    while(p->suivant != NULL && p->suivant->age <= age){
+        p = p->suivant;
+    }
+    if(p->age == age){
+        return p;
+    }
+
     Chainon* n = creationChainon(age);
-    if(pliste == NULL){
-        return n;
-    }
-
-    if(pliste->age > age){
-        n->suivant = pliste;
-        return n;
-    }
-    if(pliste->age == age){
-        return pliste;
-    }
-
-    Chainon* p = pliste;
-    while(p->suivant != NULL && p->suivant->age < age){
-        if(p->suivant->age == age){
-            return pliste;
-        }
-        pliste = p->suivant;
-    }
-    n->suivant = pliste->suivant;
+    n->suivant = p->suivant;
     p->suivant = n;
 
-    return pliste;
+    return n;
+
 }
 
-  fgets(temps,999,f);
- while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee,&tmp,&tmp,&tmp,&type,&tmp,&genre,&naissance,&tmp)==9){
-       
-       n=insertionCroissante(pliste,annee-naissance)  
-        if(genre==1){
-             if(type==1){
-            n->h_conducteur++;
-        }
-        else if(type==2){
-            n->h_passager++;
-        }
-        else if(type==3){
-            n->h_pieton++;
-        }
-        else if(1>type || 3<type){
-        printf("ton document est érroné.");
-        }
-        
-        }
-        else if(genre==2){
-             if(type==1){
-            n->f_conducteur++
-        }
-        else if(type==2){
-            n->f_passager++
-        }
-        else if(type==3){
-            n->f_pieton++
-        }
-        else if(1>type || 3<type){
-        printf("ton document est érroné.");
-        }
-        
-        }
-        else{
-             nd++;
+
+
+int main(){
+    FILE*f = fopen("cy_crash_tech_big_shuffled.csv","r");
+    if(f == NULL){
+        printf("erreur");
+        exit(1);
     }
+    char tmp[1000];
+    int type;
+    int genre;
+    int naissance;
+    int temp;
+    int annee;
+    Chainon* pliste=NULL;
+
+    fgets(temps,999,f);
+    while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee,&tmp,&tmp,&tmp,&type,&tmp,&genre,&naissance,&tmp)==9){
+       
+       Chainon* n = insertionCroissante(&pliste,annee-naissance);
+        if(genre==1){
+            if(type==1){
+            n->h_conducteur++;
+        } else if(type==2){
+            n->h_passager++;
+        } else if(type==3){
+            n->h_pieton++;
+        } else if(1>type || 3<type){
+            printf("ton document est érroné.");
+        }
+        
+        } else if(genre==2){
+            if(type==1){
+                n->f_conducteur++
+            }
+            else if(type==2){
+                n->f_passager++
+            }
+            else if(type==3){
+                n->f_pieton++
+            }
+            else if(1>type || 3<type){
+                printf("ton document est érroné.");
+            }
+            
+        } else {
+            nd++;
+        }
+     }
 }
+
+
+
 int deroulement=0;
 int choix0=0;
 int choix1=0;
