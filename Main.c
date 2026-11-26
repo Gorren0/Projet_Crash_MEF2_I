@@ -64,24 +64,24 @@ int main(){
        Chainon* n = insertionCroissante(&pliste,annee-naissance);
         if(genre==1){
             if(type==1){
-            n->h_conducteur++;
+            n->data.h_conducteur++;
         } else if(type==2){
-            n->h_passager++;
+            n->data.h_passager++;
         } else if(type==3){
-            n->h_pieton++;
+            n->data.h_pieton++;
         } else if(1>type || 3<type){
             printf("ton document est érroné.");
         }
         
         } else if(genre==2){
             if(type==1){
-                n->f_conducteur++
+                n->data.f_conducteur++
             }
             else if(type==2){
-                n->f_passager++
+                n->data.f_passager++
             }
             else if(type==3){
-                n->f_pieton++
+                n->data.f_pieton++
             }
             else if(1>type || 3<type){
                 printf("ton document est érroné.");
