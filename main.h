@@ -8,12 +8,13 @@ typedef struct chainon{
 }Chainon;
 
 typedef struct{
-    int h;  
-    int f;
-    int nb;
-    int pieton;
-    int passager;
-    int conducteur;    
+    int h_pieton;  
+    int f_pieton;
+    int h_passager;
+    int h_conducteur;
+    int f_passager;
+    int f_conducteur;
+    int nd;   
 }Age;
 
 Chainon *creationChainon(int age);
