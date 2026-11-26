@@ -55,7 +55,7 @@ Chainon* insertionCroissante(Chainon* pliste, int age){
   fgets(temps,999,f);
  while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee,&tmp,&tmp,&tmp,&type,&tmp,&genre,&naissance,&tmp)==9){
        
-       pliste=insertionCroissante(pliste,annee-naissance)  
+       n=insertionCroissante(pliste,annee-naissance)  
         if(genre==1){
              if(type==1){
             n->h_conducteur++;
