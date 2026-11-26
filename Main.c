@@ -53,33 +53,43 @@ Chainon* insertionCroissante(Chainon* pliste, int age){
 }
 
   fgets(temps,999,f);
-    while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee,&tmp,&tmp,&tmp,&type,&tmp,&genre,&naissance,&tmp)==9){
+ while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee,&tmp,&tmp,&tmp,&type,&tmp,&genre,&naissance,&tmp)==9){
        
        pliste=insertionCroissante(pliste,annee-naissance)  
         if(genre==1){
-            n->h++;
-        }
-        else if(genre==2){
-            n->f++;
-        }
-        else{
-            n->nb++;
-        }
-        if(type==1){
-            n->conducteur++
+             if(type==1){
+            n->h_conducteur++;
         }
         else if(type==2){
-            n->passager++
+            n->h_passager++;
         }
         else if(type==3){
-            n->pieton++
+            n->h_pieton++;
         }
         else if(1>type || 3<type){
         printf("ton document est érroné.");
         }
         
-
+        }
+        else if(genre==2){
+             if(type==1){
+            n->f_conducteur++
+        }
+        else if(type==2){
+            n->f_passager++
+        }
+        else if(type==3){
+            n->f_pieton++
+        }
+        else if(1>type || 3<type){
+        printf("ton document est érroné.");
+        }
+        
+        }
+        else{
+             nd++;
     }
+}
 int deroulement=0;
 int choix0=0;
 int choix1=0;
