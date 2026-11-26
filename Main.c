@@ -10,6 +10,21 @@ n->suivant=NULL;
 n->age=0;
 return n;
 }
+
+int main(){
+FILE*f = fopen("cy_crash_tech_big_shuffled.csv","r");
+if(f == NULL){
+    printf("erreur");
+    exit(1);
+}
+char tmp[1000];
+int type;
+int genre;
+int naissance;
+int temp;
+int annee;
+Chainon* pliste=NULL;
+
 Chainon* insertionCroissante(Chainon* pliste, int age){
     Chainon* n = creationChainon(age);
     if(pliste == NULL){
@@ -37,22 +52,6 @@ Chainon* insertionCroissante(Chainon* pliste, int age){
     return pliste;
 }
 
-
-
-int main(){
-FILE*f = fopen("cy_crash_tech_big_shuffled.csv","r");
-if(f == NULL){
-    printf("erreur");
-    exit(1);
-}
-char tmp[1000];
-int type;
-int genre;
-int naissance;
-int temp;
-int annee;
-Chainon* pliste=NULL;
-
   fgets(temps,999,f);
     while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee,&tmp,&tmp,&tmp,&type,&tmp,&genre,&naissance,&tmp)==9){
        
@@ -78,4 +77,42 @@ Chainon* pliste=NULL;
         else if(1>type || 3<type){
         printf("ton document est érroné.");
         }
+        
+
     }
+int deroulement=0;
+int choix0=0;
+int choix1=0;
+int choix2=0;
+int tmp;
+int age_max=0;
+ while(deroulement){
+    do{
+            printf("Souhaitez vous consulter les statistiques d'un âge ? (Y/N) : ");
+            scanf(" %c", &c);
+        } while(c != 'Y' && c != 'y' && c != 'N' && c != 'n');
+        if(c == 'Y' || c == 'y'){
+            do{
+            printf("Sur quelle tranche d'âge souhaitez vous allez\n");
+            scanf("%d",&choix1);
+        }while(choix1>0 && choix1<=120);
+        for(int i=0; i<120/choix1; i=i+age_max){
+            age_max=i+(120/choix1);
+            printf("--------------------------------------------------------------------------------------------------\n");
+            printf("entre %d et %d ans:",&i,&age_max)
+        }
+        do{
+            printf("souhaitez vous voir les statistiques :1-de genre:\n2-de type de victimes:\n3-Les deux:\n");
+            scanf("%d",&choix0);
+        }while(choix0!=1 && choix0!=2 && choix0!=3);
+        
+
+        
+
+    }
+else {
+            printf("\nSortie du programme");
+            deroulement = 0;
+        }
+}
+return 0;
