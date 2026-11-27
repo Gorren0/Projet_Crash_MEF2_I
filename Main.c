@@ -86,12 +86,12 @@ int main(){
     int type;
     int genre;
     int naissance;
-    int temps;
+    int temp;
     int annee;
     Chainon* pliste=NULL;
 
     fgets(tmp,999,f);
-    while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee,&tmp,&tmp,&tmp,&type,&tmp,&genre,&naissance,&tmp)==9){
+    while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee,&temp,&temp,&temp,&type,&temp,&genre,&naissance,&temp)==9){
        
        Chainon* n = insertionCroissante(&pliste,annee-naissance);
         if(genre==1){
