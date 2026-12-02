@@ -134,7 +134,7 @@ int main(){
     return 0;
 }
 
-/*int deroulement=1;
+int deroulement=1;
 int choix0=0;
 int choix1=0;
 int choix2=0;
@@ -148,13 +148,17 @@ int age_max=0;
         } while(c != 'Y' && c != 'y' && c != 'N' && c != 'n');
         if(c == 'Y' || c == 'y'){
             do{
-            printf("Sur quelle tranche d'âge souhaitez vous allez\n");
-            scanf("%d",&choix1);
-        }while(choix1>0 && choix1<=120);
-        for(int i=0; i<120/choix1; i=i+age_max){
-            age_max=i+(120/choix1);
+            printf("De cmb sont les tranches d'âge qu vous souhaitez étuidier\n");
+            scanf("%d",&tranche);
+        }while(tranche>0 && tranche<age_maxi){
+        for(int i=0; i<=age_maxi; i=i+tranche){
+            int fin=i+tranche-1;
+            if(fin>age_max){
+                fin= age_max;
+            }
             printf("--------------------------------------------------------------------------------------------------\n");
-            printf("entre %d et %d ans:",&i,&age_max)
+            printf("entre %d et %d ans:",i,fin);
+        }
         }
         do{
             printf("souhaitez vous voir les statistiques :1-de genre:\n2-de type de victimes:\n3-Les deux:\n");
@@ -169,4 +173,4 @@ else {
             printf("\nSortie du programme");
             deroulement = 0;
         }
-}*/
+}
