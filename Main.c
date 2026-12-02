@@ -1,5 +1,6 @@
 #include<stdlib.h>
 #include<stdio.h>
+#define AGE_MAX 120
 
 typedef struct{
     int h_pieton;  
@@ -77,7 +78,7 @@ void afficherChainon(Chainon* pliste){
 
 
 int main(){
-    FILE*f = fopen("cy_crash_tech_big_shuffled.csv","r");
+    FILE*f = fopen("cy_crash_tech_small_shuffled.csv","r");
     if(f == NULL){
         printf("erreur");
         exit(1);
@@ -93,31 +94,34 @@ int main(){
     fgets(tmp,999,f);
     while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee,&temp,&temp,&temp,&type,&temp,&genre,&naissance,&temp)==9){
        
-       Chainon* n = insertionCroissante(&pliste,annee-naissance);
-        if(genre==1){
-            if(type==1){
-            n->data.h_conducteur++;
-        } else if(type==2){
-            n->data.h_passager++;
-        } else if(type==3){
-            n->data.h_pieton++;
-        } 
-        
-        } else if(genre==2){
-            if(type==1){
-                n->data.f_conducteur++;
-            }
-            else if(type==2){
-                n->data.f_passager++;
-            }
-            else if(type==3){
-                n->data.f_pieton++;
-            }
+        if(annee-naissance <= AGE_MAX){
+            Chainon* n = insertionCroissante(&pliste,annee-naissance);
+            if(genre==1){
+                if(type==1){
+                n->data.h_conducteur++;
+            } else if(type==2){
+                n->data.h_passager++;
+            } else if(type==3){
+                n->data.h_pieton++;
+            } 
             
-            
-        } else {
-            n->data.nd++;
+            } else if(genre==2){
+                if(type==1){
+                    n->data.f_conducteur++;
+                }
+                else if(type==2){
+                    n->data.f_passager++;
+                }
+                else if(type==3){
+                    n->data.f_pieton++;
+                }
+                
+                
+            } else {
+                n->data.nd++;
+            }
         }
+       
      }
 
 
