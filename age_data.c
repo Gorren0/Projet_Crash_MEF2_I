@@ -1,6 +1,6 @@
-
 #include<stdlib.h>
 #include<stdio.h>
+#define AGE_MAX 120
 
 typedef struct{
     int h_pieton;  
@@ -12,17 +12,11 @@ typedef struct{
     int nd;   
 }Age;
 
-
 typedef struct chainon{
     Age data;
     struct chainon *suivant;
     int age;
 }Chainon;
-
-
-
-
-
 
 Chainon *creationChainon(int age){
 Chainon *n = malloc(sizeof(Chainon));
@@ -74,20 +68,20 @@ Chainon* insertionCroissante(Chainon** pliste, int age){
 }
 
 
-
 int age_maximum(Chainon *pliste){
-if(pliste==NULL){
-    return 0;
-}
-int age_max=0;
-Chainon *p=pliste;
-while(pliste!=NULL){
-if(p->age > p->suivant->age){
-    age_max=p->age;
-    p=p->suivant;
-}
-}
-return age_max;
+    if(pliste==NULL){
+        return 0;
+    }
+    int age_max=0;
+    Chainon *p=pliste;
+    while(pliste!=NULL){
+        if(p->age > p->suivant->age){
+            age_max=p->age;
+            p=p->suivant;
+        }
+    }
+
+    return age_max;
 }
 
 void afficherChainon(Chainon* pliste){
@@ -101,7 +95,7 @@ void afficherChainon(Chainon* pliste){
 
 
 int main(){
-    FILE*f = fopen("cy_crash_tech_small_shuffled(2).csv","r");
+    /*FILE*f = fopen("cy_crash_tech_small_shuffled.csv","r");
     if(f == NULL){
         printf("erreur1");
         exit(1);
@@ -144,50 +138,80 @@ int main(){
         } else {
             n->data.nd++;
         }
-     }
+     }*/
 
-    return 0;
 
-int age_maxi=age_maximum(pliste);
-int deroulement=1;
-int choix0=0;
-int choix1=0;
-int choix2=0;
-int c;
-int tranche=0;
+    int age_maxi = 98;
+    int deroulement = 1;
+    int choix0 = 0;
+    int choix01 = 0;
+    int choix02 = 0;
+    int choix03 = 0;
+    int c;
+    int i;
+    int tranche = 0;
 
- while(deroulement){
-    do{
-            printf("Souhaitez vous consulter les statistiques d'un âge ? (Y/N) : ");
+    while(deroulement){
+        do{
+            printf("Souhaitez vous consulter les statistiques d'une tranche âge ? (Y/N) : ");
             scanf(" %c", &c);
         } while(c != 'Y' && c != 'y' && c != 'N' && c != 'n');
+
         if(c == 'Y' || c == 'y'){
             do{
-            printf("De cmb sont les tranches d'âge qu vous souhaitez étuidier\n");
-            scanf("%d",&tranche);
-        }while(tranche>0 && tranche<age_maxi);
-        for(int i=0; i<=age_maxi; i=i+tranche){
-            int fin=i+tranche-1;
-            if(fin>age_maxi){
-                fin= age_maxi;
-            }
-            printf("--------------------------------------------------------------------------------------------------\n");
-            printf("entre %d et %d ans:",i,fin);
-        }
-        }
-        do{
-            printf("souhaitez vous voir les statistiques :1-de genre:\n2-de type de victimes:\n3-Les deux:\n");
-            scanf("%d",&choix0);
-        }while(choix0!=1 && choix0!=2 && choix0!=3);
-        
+                printf("De cmb sont les tranches d'âge que vous souhaitez étudier (max: %d) : ", age_maxi);
+                scanf("%d",&tranche);
+            } while(tranche<0 || tranche > age_maxi);
 
-        
+            do{
+                printf("\nSouhaitez vous voir les statistiques :\n             1 - De genre\n             2 - De type de victimes\n             3 - Les deux\n\nChoix : ");
+                scanf("%d",&choix0);
+            }while(choix0!=1 && choix0!=2 && choix0!=3);
+
+            if(choix0 == 1){
+                do{
+                    printf("\nQuel genre choisir :\n             1 - Femme\n             2 - Homme\n             3 - Les deux\n\nChoix : ");
+                    scanf("%d",&choix01);
+                }while(choix01!=1 && choix01!=2 && choix01!=3);
+            }
+
+            if(choix0 == 2){
+                do{
+                    printf("\nQuel type d'usager choisir :\n             1 - Conducteurs\n             2 - Passager:\n             3 - Pieton\n             4 - Tous\n             5 - Aucun\n\nChoix : ");
+                    scanf("%d",&choix02);
+                }while(choix02!=1 && choix02!=2 && choix02!=3 && choix02!=4 && choix02!=5);
+            }
+
+            if(choix0 == 3){
+                do{
+                    printf("\nQuel type d'usager choisir :\n             1 - Conducteurs\n             2 - Passager:\n             3 - Pieton\n             4 - Tous\n             5 - Aucun\n\nChoix : ");
+                    scanf("%d",&choix03);
+                }while(choix03!=1 && choix03!=2 && choix03!=3 &&choix03!=4 && choix03!=5);
+            }
+
+
+
+            /*Chainon* p = pliste;
+
+            for(i=0; i<=age_maxi; i=i+tranche){
+                int fin=i+tranche-1;
+                if(fin>age_maxi){
+                    fin= age_maxi;
+                }
+                
+                while(p != NULL && p->age < fin){
+                    if(choix0 == 1)
+                }
+
+                printf("\n\n------------------------|  Entre %d et %d ans  |------------------------\n",i,fin);
+
+            }*/
+        }
+            
+            
+
+            
 
     }
-    {
-            printf("\nSortie du programme");
-            deroulement = 0;
-        }
         return 0;
 }
-
