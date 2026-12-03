@@ -1,6 +1,6 @@
+
 #include<stdlib.h>
 #include<stdio.h>
-#define AGE_MAX 120
 
 typedef struct{
     int h_pieton;  
@@ -12,11 +12,17 @@ typedef struct{
     int nd;   
 }Age;
 
+
 typedef struct chainon{
     Age data;
     struct chainon *suivant;
     int age;
 }Chainon;
+
+
+
+
+
 
 Chainon *creationChainon(int age){
 Chainon *n = malloc(sizeof(Chainon));
@@ -67,6 +73,23 @@ Chainon* insertionCroissante(Chainon** pliste, int age){
 
 }
 
+
+
+int age_maximum(Chainon *pliste){
+if(pliste==NULL){
+    return 0;
+}
+int age_max=0;
+Chainon *p=pliste;
+while(pliste!=NULL){
+if(p->age > p->suivant->age){
+    age_max=p->age;
+    p=p->suivant;
+}
+}
+return age_max;
+}
+
 void afficherChainon(Chainon* pliste){
     Chainon* p = pliste;
     while(p!=NULL){
@@ -78,9 +101,9 @@ void afficherChainon(Chainon* pliste){
 
 
 int main(){
-    FILE*f = fopen("cy_crash_tech_small_shuffled.csv","r");
+    FILE*f = fopen("cy_crash_tech_small_shuffled(2).csv","r");
     if(f == NULL){
-        printf("erreur");
+        printf("erreur1");
         exit(1);
     }
     char tmp[1000];
@@ -90,56 +113,48 @@ int main(){
     int temp;
     int annee;
     Chainon* pliste=NULL;
+  
+    
 
     fgets(tmp,999,f);
     while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee,&temp,&temp,&temp,&type,&temp,&genre,&naissance,&temp)==9){
        
-        if(annee-naissance <= AGE_MAX){
-            Chainon* n = insertionCroissante(&pliste,annee-naissance);
-            if(genre==1){
-                if(type==1){
-                n->data.h_conducteur++;
-            } else if(type==2){
-                n->data.h_passager++;
-            } else if(type==3){
-                n->data.h_pieton++;
-            } 
-            
-            } else if(genre==2){
-                if(type==1){
-                    n->data.f_conducteur++;
-                }
-                else if(type==2){
-                    n->data.f_passager++;
-                }
-                else if(type==3){
-                    n->data.f_pieton++;
-                }
-                
-                
-            } else {
-                n->data.nd++;
+       Chainon* n = insertionCroissante(&pliste,annee-naissance);
+        if(genre==1){
+            if(type==1){
+            n->data.h_conducteur++;
+        } else if(type==2){
+            n->data.h_passager++;
+        } else if(type==3){
+            n->data.h_pieton++;
+        } 
+        
+        } else if(genre==2){
+            if(type==1){
+                n->data.f_conducteur++;
             }
+            else if(type==2){
+                n->data.f_passager++;
+            }
+            else if(type==3){
+                n->data.f_pieton++;
+            }
+            
+            
+        } else {
+            n->data.nd++;
         }
-       
      }
 
-
-
-
-
-
-
-    afficherChainon(pliste);
     return 0;
-}
 
+int age_maxi=age_maximum(pliste);
 int deroulement=1;
 int choix0=0;
 int choix1=0;
 int choix2=0;
-int tmp;
-int age_max=0;
+int c;
+int tranche=0;
 
  while(deroulement){
     do{
@@ -150,11 +165,11 @@ int age_max=0;
             do{
             printf("De cmb sont les tranches d'âge qu vous souhaitez étuidier\n");
             scanf("%d",&tranche);
-        }while(tranche>0 && tranche<age_maxi){
+        }while(tranche>0 && tranche<age_maxi);
         for(int i=0; i<=age_maxi; i=i+tranche){
             int fin=i+tranche-1;
-            if(fin>age_max){
-                fin= age_max;
+            if(fin>age_maxi){
+                fin= age_maxi;
             }
             printf("--------------------------------------------------------------------------------------------------\n");
             printf("entre %d et %d ans:",i,fin);
@@ -169,8 +184,10 @@ int age_max=0;
         
 
     }
-else {
+    {
             printf("\nSortie du programme");
             deroulement = 0;
         }
+        return 0;
 }
+
