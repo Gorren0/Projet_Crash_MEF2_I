@@ -93,11 +93,62 @@ void afficherChainon(Chainon* pliste){
     return;
 }
 
+float calcul_total_femme(Chainon* pliste, int min, int max){
+    float f = 0;
+    Chainon* p = pliste;
+    while(p != NULL && p->age < min){
+        p = p->suivant;
+    }
+    while(p != NULL && p->age <= max){
+        f += p->data.f_pieton + p->data.f_conducteur + p->data.f_passager;
+        p = p->suivant;
+        
+    }
+    return f;
+}
+
+void AffichageStats(Chainon* pliste, int comparaison, int filtre_genre, int filtre_type, int min, int max){
+    if(pliste == NULL){
+        printf("\n\nLe fichier est vide\n");
+        exit(3);
+    }
+    
+    Chainon* p = pliste;
+    while(p!=NULL && p->age < min){
+        p = p->suivant;
+    }
+
+    printf("\n\n========================================================================");
+    printf("\n------------------------|  Entre %d et %d ans  |------------------------\n", min, max);
+    if(p == NULL || p->age > max){
+        printf("\n            Aucune information n'est disponible dans cette tranche d'âge\n\n");
+        return;
+    }
+    
+    if(comparaison == 1){
+        if(filtre_genre == 1){
+            if(filtre_type == 1){
+                
+            } else if(filtre_type == 2){
+                
+            } else if(filtre_type == 3){
+                
+            } else if(filtre_type == 4){
+                float totale_femme = calcul_total_femme(pliste,0,AGE_MAX);
+                float femme_tranche = calcul_total_femme(pliste,min,max);
+                float prct_tranche_totale = (femme_tranche/totale_femme)*100.0;
+                printf("  - Pourcentage sur le total global des femmes : %.2f%%", prct_tranche_totale);
+            }
+            
+        }
+    }
+}
+
+
 
 int main(){
-    /*FILE*f = fopen("cy_crash_tech_small_shuffled.csv","r");
+    FILE*f = fopen("cy_crash_tech_small_shuffled.csv","r");
     if(f == NULL){
-        printf("erreur1");
         exit(1);
     }
     char tmp[1000];
@@ -106,7 +157,7 @@ int main(){
     int naissance;
     int temp;
     int annee;
-    Chainon* pliste=NULL;
+    Chainon* pliste = NULL;
   
     
 
@@ -138,14 +189,17 @@ int main(){
         } else {
             n->data.nd++;
         }
-     }*/
-
+    }
+    if(pliste == NULL){
+        printf("Le fichier est vide");
+        exit(2);
+    }
 
     int age_maxi = 98; // pas oublier de changer !!!!!!!
     int deroulement = 1;
-    int choix0 = 0;
-    int choix01 = 0;
-    int choix02 = 0;
+    int choix_comparaison = 0;
+    int choixf_genre = 0;
+    int choixf_type = 0;
     int choix03 = 0;
     int c;
     int i;
@@ -164,34 +218,21 @@ int main(){
             } while(tranche<0 || tranche > age_maxi);
 
             do{
-                printf("\nSouhaitez vous voir les statistiques :\n             1 - De genre\n             2 - De type de victimes\n             3 - Les deux\n\nChoix : ");
-                scanf("%d",&choix0);
-            }while(choix0!=1 && choix0!=2 && choix0!=3);
+                printf("\nSouhaitez vous voir les statistiques :\n             1 - De genre\n             2 - De type de victimes\n\nChoix : ");
+                scanf("%d",&choix_comparaison);
+            }while(choix_comparaison!=1 && choix_comparaison!=2);
 
-            if(choix0 == 1){
-                do{
-                    printf("\nQuel genre choisir :\n             1 - Femme\n             2 - Homme\n             3 - Les deux\n\nChoix : ");
-                    scanf("%d",&choix01);
-                }while(choix01!=1 && choix01!=2 && choix01!=3);
-            }
+            do{
+                printf("\nQuel genre afficher :\n             1 - Femmes uniquement\n             2 - Hommes uniquement\n             3 - Les deux\n\nChoix : ");
+                scanf("%d",&choixf_genre);
+            }while(choixf_genre!=1 && choixf_genre!=2 && choixf_genre!=3);
 
-            if(choix0 == 2){
-                do{
-                    printf("\nQuel type d'usager choisir :\n             1 - Conducteurs\n             2 - Passager:\n             3 - Pieton\n             4 - Tous\n             5 - Aucun\n\nChoix : ");
-                    scanf("%d",&choix02);
-                }while(choix02!=1 && choix02!=2 && choix02!=3 && choix02!=4 && choix02!=5);
-            }
-
-            if(choix0 == 3){
-                do{
-                    printf("\nQuel type d'usager choisir :\n             1 - Conducteurs\n             2 - Passager:\n             3 - Pieton\n             4 - Tous\n             5 - Aucun\n\nChoix : ");
-                    scanf("%d",&choix03);
-                }while(choix03!=1 && choix03!=2 && choix03!=3 &&choix03!=4 && choix03!=5);
-            }
+            do{
+                printf("\nQuel type d'usager choisir :\n             1 - Conducteurs\n             2 - Passager:\n             3 - Pieton\n             4 - Tous\n\nChoix : ");
+                scanf("%d",&choixf_type);
+            }while(choixf_type!=1 && choixf_type!=2 && choixf_type!=3 &&choixf_type!=4);            
 
 
-
-            /*Chainon* p = pliste;
 
             for(i=0; i<=age_maxi; i=i+tranche){
                 int fin=i+tranche-1;
@@ -203,9 +244,19 @@ int main(){
                     if(choix0 == 1)
                 }
 
-                printf("\n\n------------------------|  Entre %d et %d ans  |------------------------\n",i,fin);
+                
 
-            }*/
+            }
+
+
+
+
+
+
+                
+        } else {
+            printf("\n\nSortie du programme.");
+            return 0;
         }
             
             
