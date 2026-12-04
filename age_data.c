@@ -74,7 +74,7 @@ int age_maximum(Chainon *pliste){
     }
     int age_max=0;
     Chainon *p=pliste;
-    while(pliste!=NULL){
+    while(p!=NULL){
         if(p->age > p->suivant->age){
             age_max=p->age;
             p=p->suivant;
@@ -141,7 +141,7 @@ int main(){
      }*/
 
 
-    int age_maxi = 98;
+    int age_maxi = 98; // pas oublier de changer !!!!!!!
     int deroulement = 1;
     int choix0 = 0;
     int choix01 = 0;
