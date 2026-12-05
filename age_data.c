@@ -80,15 +80,6 @@ int age_maximum(Chainon *pliste){
     return p->age;
 }
 
-void afficherChainon(Chainon* pliste){
-    Chainon* p = pliste;
-    while(p!=NULL){
-        printf("Age : %d  ----- %d\n", p->age,p->data.h_conducteur);
-        p = p->suivant;
-    }
-    return;
-}
-
 float calcul_total_femme(Chainon* pliste, int min, int max){
     float f = 0;
     Chainon* p = pliste;
@@ -210,6 +201,20 @@ void AffichageStats(Chainon* pliste, int comparaison, int filtre_genre, int filt
 
 
 
+void free_liste(Chainon** pliste){
+    Chainon* p = *(pliste);
+
+    while(p!=NULL){
+        Chainon* temp = p;
+        p = p->suivant;
+        free(temp);
+    }
+    
+
+}
+
+
+
 int main(){
     FILE*f = fopen("sample1.txt","r");
     if(f == NULL){
@@ -227,7 +232,7 @@ int main(){
 
     fgets(tmp,999,f);
     while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee,&temp,&temp,&temp,&type,&temp,&genre,&naissance,&temp)==9){
-       if(annee-naissance <= AGE_MAX){
+       if(annee-naissance <= AGE_MAX && annee-naissance >= 0){
             Chainon* n = insertionCroissante(&pliste,annee-naissance);
             if(genre==1){
                 if(type==1){
@@ -291,7 +296,7 @@ int main(){
             do{
                 printf("De cmb sont les tranches d'âge que vous souhaitez étudier (max: %d) : ", age_maxi);
                 scanf("%d",&tranche);
-            } while(tranche<0 || tranche > age_maxi);
+            } while(tranche<=0 || tranche > age_maxi);
 
             do{
                 printf("\nSouhaitez vous voir les statistiques :\n             1 - De genre\n             2 - De type de victimes\n\nChoix : ");
@@ -321,7 +326,7 @@ int main(){
         } else {
             printf("Sortie du programme.");
             fclose(f);
-            free(pliste);
+            free_liste(&pliste);
 
             return 0;
         }
@@ -331,7 +336,7 @@ int main(){
 
         printf("Sortie du programme.");
         fclose(f);
-        free(pliste);
+        free_liste(&pliste);
 
         return 0;
 }
