@@ -107,6 +107,39 @@ float calcul_total_femme(Chainon* pliste, int min, int max){
     return f;
 }
 
+int nombre_total_victimes(Chainon* pliste, int filtre_genre, int filtre_type, int min, int max){
+    int total = 0;
+    Chainon* p = pliste;
+    while(p!=NULL && p->age < min){
+        p = p->suivant;
+    }
+
+    while(p != NULL && p->age <= max){
+        if (filtre_genre == 1 || filtre_genre == 3) {
+            if (filtre_type == 1 || filtre_type == 4)
+                total += p->data.f_conducteur;
+            if (filtre_type == 2 || filtre_type == 4)
+                total += p->data.f_passager;
+            if (filtre_type == 3 || filtre_type == 4)
+                total += p->data.f_pieton;
+        }
+
+        if (filtre_genre == 2 || filtre_genre == 3) {
+            if (filtre_type == 1 || filtre_type == 4)
+                total += p->data.h_conducteur;
+            if (filtre_type == 2 || filtre_type == 4)
+                total += p->data.h_passager;
+            if (filtre_type == 3 || filtre_type == 4)
+                total += p->data.h_pieton;
+        }
+    
+    p = p->suivant;
+    }
+    
+
+    return total;
+}
+
 void AffichageStats(Chainon* pliste, int comparaison, int filtre_genre, int filtre_type, int min, int max){
     if(pliste == NULL){
         printf("\n\nLe fichier est vide\n");
@@ -121,33 +154,70 @@ void AffichageStats(Chainon* pliste, int comparaison, int filtre_genre, int filt
     printf("\n\n========================================================================");
     printf("\n------------------------|  Entre %d et %d ans  |------------------------\n", min, max);
     if(p == NULL || p->age > max){
-        printf("\n            Aucune information n'est disponible dans cette tranche d'âge\n\n");
+        printf("\n         Aucune donnée n'est disponible pour cette tranche d'âge\n\n");
         return;
     }
     
-    if(comparaison == 1){
-        if(filtre_genre == 1){
-            if(filtre_type == 1){
-                
-            } else if(filtre_type == 2){
-                
-            } else if(filtre_type == 3){
-                
-            } else if(filtre_type == 4){
-                float totale_femme = calcul_total_femme(pliste,0,AGE_MAX);
+    if(comparaison == 1  && filtre_genre == 3){
+        float homme_totale_tranche = (float)nombre_total_victimes(pliste,2,filtre_type,min,max);
+        float femme_totale_tranche = (float)nombre_total_victimes(pliste,1,filtre_type,min,max);
+        float totale_tranche  = homme_totale_tranche + femme_totale_tranche;
+        if(totale_tranche > 0){
+            float prct_homme = (homme_totale_tranche/totale_tranche)*100.0;
+            float prct_femme = (femme_totale_tranche/totale_tranche)*100.0;
+            printf(" -  Pourcentage femme : %.2f%%\n", prct_femme);
+            printf(" -  Pourcentage homme : %.2f%%\n", prct_homme);
+        } else {
+            printf("\n Aucune donnée n'est disponible pour cette tranche d'âge avec ce filtre\n\n");
+        }
+        
+
+
+
+
+    } else if(comparaison == 2 && filtre_type == 4){
+        float total_conducteurs = (float)nombre_total_victimes(pliste,filtre_genre,1,min,max);
+        float total_passagers  = (float)nombre_total_victimes(pliste,filtre_genre,2,min,max);
+        float total_piétons = (float)nombre_total_victimes(pliste,filtre_genre,3,min,max);
+        float total_victimes = total_conducteurs+total_passagers+total_piétons;
+
+        if(total_victimes > 0){
+                float prct_conducteurs = (total_conducteurs/total_victimes)*100.0;
+            float prct_passagers = (total_passagers/total_victimes)*100.0;
+            float prct_piétons = (total_piétons/total_victimes)*100.0;
+
+            printf(" -  Pourcentage conducteurs : %.2f%%\n", prct_conducteurs);
+            printf(" -  Pourcentage passagers : %.2f%%\n", prct_passagers);
+            printf(" -  Pourcentage piétons : %.2f%%\n", prct_piétons);
+        } else {
+            printf("\n Aucune donnée n'est disponible pour cette tranche d'âge avec ce filtre\n\n");
+        }
+        
+
+
+
+
+
+
+
+
+
+    } else {
+
+    }
+
+
+
+    /*float totale_femme = calcul_total_femme(pliste,0,AGE_MAX);
                 float femme_tranche = calcul_total_femme(pliste,min,max);
                 float prct_tranche_totale = (femme_tranche/totale_femme)*100.0;
-                printf("  - Pourcentage sur le total global des femmes : %.2f%%", prct_tranche_totale);
-            }
-            
-        }
-    }
+                printf("  - Pourcentage sur le total global des femmes : %.2f%%", prct_tranche_totale);*/
 }
 
 
 
 int main(){
-    FILE*f = fopen("cy_crash_tech_small_shuffled.csv","r");
+    FILE*f = fopen("sample1.txt","r");
     if(f == NULL){
         exit(1);
     }
@@ -201,7 +271,7 @@ int main(){
     int choixf_genre = 0;
     int choixf_type = 0;
     int choix03 = 0;
-    int c;
+    char c;
     int i;
     int tranche = 0;
 
@@ -234,7 +304,7 @@ int main(){
 
 
 
-            for(i=0; i<=age_maxi; i=i+tranche){
+            /*for(i=0; i<=age_maxi; i=i+tranche){
                 int fin=i+tranche-1;
                 if(fin>age_maxi){
                     fin= age_maxi;
@@ -244,9 +314,9 @@ int main(){
                     if(choix0 == 1)
                 }
 
-                
+                printf("\n\n------------------------|  Entre %d et %d ans  |------------------------\n",i,fin);
 
-            }
+            }*/
 
 
 
