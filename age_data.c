@@ -264,14 +264,14 @@ int main(){
     int age_maxi = age_maximum(pliste); 
     int deroulement = 1;
     int dd=0;
+    char c;
+    int i;
 
     while(deroulement){
         int choix_comparaison = 0;
         int choixf_genre = 0;
         int choixf_type = 0;
         int choix03 = 0;
-        char c;
-        int i;
         int tranche = 0;
 
         if(dd == 1){
@@ -308,7 +308,7 @@ int main(){
                 scanf("%d",&choixf_type);
             }while(choixf_type!=1 && choixf_type!=2 && choixf_type!=3 &&choixf_type!=4);            
 
-
+            printf("\n\n\n-----------|  Début de l'affichage pour tranche de %d ans  |-----------", tranche);
 
             for(i=0; i<=age_maxi; i=i+tranche){
                 int fin=i+tranche-1;
@@ -325,7 +325,7 @@ int main(){
 
             return 0;
         }
-    printf("\n\nFin de l'affichage pour cette tranche d'âge\n\n\n\n");
+    printf("\n\n-------------|  Fin de l'affichage pour tranche de %d ans  |-------------\n\n\n\n", tranche);
     dd = 1;
     }
 
