@@ -72,16 +72,12 @@ int age_maximum(Chainon *pliste){
     if(pliste==NULL){
         return 0;
     }
-    int age_max=0;
     Chainon *p=pliste;
-    while(p!=NULL){
-        if(p->age > p->suivant->age){
-            age_max=p->age;
-            p=p->suivant;
-        }
+    while(p->suivant != NULL){
+        p = p->suivant;
     }
 
-    return age_max;
+    return p->age;
 }
 
 void afficherChainon(Chainon* pliste){
@@ -195,19 +191,12 @@ void AffichageStats(Chainon* pliste, int comparaison, int filtre_genre, int filt
         
 
 
-
-
-
-
-
-
-
     } else {
         float total_global = (float)nombre_total_victimes(pliste,filtre_genre,filtre_type,0,AGE_MAX);
         float total_filtre = (float)nombre_total_victimes(pliste,filtre_genre,filtre_type,min,max);
 
-        if(totale_global > 0){
-            float prct_filtre = total_filtre/total_global;
+        if(total_global > 0){
+            float prct_filtre = (total_filtre/total_global)*100.0;
             printf(" -  Pourcentage de la tranche d'âge sur l'ensemble des âge: %.2f%%\n", prct_filtre);
         } else {
             printf("\n Aucune donnée n'est disponible pour cette tranche d'âge avec ce filtre\n\n");
@@ -238,53 +227,65 @@ int main(){
 
     fgets(tmp,999,f);
     while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee,&temp,&temp,&temp,&type,&temp,&genre,&naissance,&temp)==9){
-       
-       Chainon* n = insertionCroissante(&pliste,annee-naissance);
-        if(genre==1){
-            if(type==1){
-            n->data.h_conducteur++;
-        } else if(type==2){
-            n->data.h_passager++;
-        } else if(type==3){
-            n->data.h_pieton++;
-        } 
-        
-        } else if(genre==2){
-            if(type==1){
-                n->data.f_conducteur++;
-            }
-            else if(type==2){
-                n->data.f_passager++;
-            }
-            else if(type==3){
-                n->data.f_pieton++;
-            }
+       if(annee-naissance <= AGE_MAX){
+            Chainon* n = insertionCroissante(&pliste,annee-naissance);
+            if(genre==1){
+                if(type==1){
+                n->data.h_conducteur++;
+            } else if(type==2){
+                n->data.h_passager++;
+            } else if(type==3){
+                n->data.h_pieton++;
+            } 
             
-            
-        } else {
-            n->data.nd++;
+            } else if(genre==2){
+                if(type==1){
+                    n->data.f_conducteur++;
+                }
+                else if(type==2){
+                    n->data.f_passager++;
+                }
+                else if(type==3){
+                    n->data.f_pieton++;
+                }
+                
+                
+            } else {
+                n->data.nd++;
+            }
         }
+       
     }
     if(pliste == NULL){
         printf("Le fichier est vide");
         exit(2);
     }
 
-    int age_maxi = 98; // pas oublier de changer !!!!!!!
+    int age_maxi = age_maximum(pliste); 
     int deroulement = 1;
-    int choix_comparaison = 0;
-    int choixf_genre = 0;
-    int choixf_type = 0;
-    int choix03 = 0;
-    char c;
-    int i;
-    int tranche = 0;
+    int dd=0;
 
     while(deroulement){
-        do{
-            printf("Souhaitez vous consulter les statistiques d'une tranche âge ? (Y/N) : ");
+        int choix_comparaison = 0;
+        int choixf_genre = 0;
+        int choixf_type = 0;
+        int choix03 = 0;
+        char c;
+        int i;
+        int tranche = 0;
+
+        if(dd == 1){
+            do{
+            printf("Souhaitez vous consulter les statistiques d'une autre tranche âge ? (Y/N) : ");
             scanf(" %c", &c);
-        } while(c != 'Y' && c != 'y' && c != 'N' && c != 'n');
+            } while(c != 'Y' && c != 'y' && c != 'N' && c != 'n');
+        } else {
+            do{
+                printf("Souhaitez vous consulter les statistiques d'une tranche âge ? (Y/N) : ");
+                scanf(" %c", &c);
+            } while(c != 'Y' && c != 'y' && c != 'N' && c != 'n');
+        }
+        
 
         if(c == 'Y' || c == 'y'){
             do{
@@ -309,35 +310,28 @@ int main(){
 
 
 
-            /*for(i=0; i<=age_maxi; i=i+tranche){
+            for(i=0; i<=age_maxi; i=i+tranche){
                 int fin=i+tranche-1;
                 if(fin>age_maxi){
                     fin= age_maxi;
                 }
-                
-                while(p != NULL && p->age < fin){
-                    if(choix0 == 1)
-                }
+                AffichageStats(pliste,choix_comparaison,choixf_genre,choixf_type,i,fin);
+            }
 
-                printf("\n\n------------------------|  Entre %d et %d ans  |------------------------\n",i,fin);
-
-            }*/
-
-
-
-
-
-
-                
         } else {
-            printf("\n\nSortie du programme.");
+            printf("Sortie du programme.");
+            fclose(f);
+            free(pliste);
+
             return 0;
         }
-            
-            
-
-            
-
+    printf("\n\nFin de l'affichage pour cette tranche d'âge\n\n\n\n");
+    dd = 1;
     }
+
+        printf("Sortie du programme.");
+        fclose(f);
+        free(pliste);
+
         return 0;
 }
