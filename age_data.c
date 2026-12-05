@@ -203,15 +203,20 @@ void AffichageStats(Chainon* pliste, int comparaison, int filtre_genre, int filt
 
 
     } else {
+        float total_global = (float)nombre_total_victimes(pliste,filtre_genre,filtre_type,0,AGE_MAX);
+        float total_filtre = (float)nombre_total_victimes(pliste,filtre_genre,filtre_type,min,max);
 
+        if(totale_global > 0){
+            float prct_filtre = total_filtre/total_global;
+            printf(" -  Pourcentage de la tranche d'âge sur l'ensemble des âge: %.2f%%\n", prct_filtre);
+        } else {
+            printf("\n Aucune donnée n'est disponible pour cette tranche d'âge avec ce filtre\n\n");
+        }
+        
     }
 
-
-
-    /*float totale_femme = calcul_total_femme(pliste,0,AGE_MAX);
-                float femme_tranche = calcul_total_femme(pliste,min,max);
-                float prct_tranche_totale = (femme_tranche/totale_femme)*100.0;
-                printf("  - Pourcentage sur le total global des femmes : %.2f%%", prct_tranche_totale);*/
+    printf("\n========================================================================\n\n");
+    return;
 }
 
 
