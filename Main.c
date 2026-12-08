@@ -1,4 +1,38 @@
-#include "crash.h"
+#include <stdio.h>
+#include <stdlib.h>
+
+
+typedef struct{
+    int type;
+    int genre;
+    int age;
+    int gravite;
+} Victime;
+
+typedef struct chainon{
+    Victime v;
+    struct chainon* suivant;
+} Chainon; 
+
+typedef struct lvehicule{
+    int purpose;
+    int id_vehi;
+    Chainon* victimes;
+    struct lvehicule* suivant;
+} Lvehicule;
+
+typedef struct{
+    int annee;
+    int id_acc;
+    Lvehicule* vehicules;
+} Accident;
+
+typedef struct arbre{
+    Accident acdt;
+    struct arbre* fg;
+    struct arbre* fd;
+    int eq;
+} Arbre;
 
 Arbre* creationAVL(int annee, int id){
     Arbre* a = malloc(sizeof(Arbre));
@@ -15,7 +49,49 @@ Arbre* creationAVL(int annee, int id){
 
 }
 
-Avl* insertionAVL(Arbre* a, int annee, int id, int vehicule_id, Victime c, int* h){
+Lvehicule* creationListeVehicules(int vehicule_id, int purpose){
+    Chainon *n = malloc(sizeof(Lvehicule));
+        if(n == NULL){
+        exit(13);
+    }
+    n->purpose = purpose;
+    n->victimes = NULL;
+    n->suivant = NULL;
+    
+    return n;
+}
+
+Lvehicule* insertionVehicule(Lvehicule* Vliste,int vehicule_id, int purpose, Victime vic){
+    //Lvehicule* n = creationListeVehicules(vehicule_id, purpose);
+    if(Vliste == NULL){
+        return n;
+    }
+    Lvehicule* p = Vliste;
+    while(p != NULL && p->id_vehi != vehicule_id){
+        p = p->suivant;
+    }
+
+    if(p->id_vehi == vehicule_id){
+        p->victimes = ajouterVictime(p->victimes,vic);
+        // return peut etre
+    } else {
+        n->suivant = Vliste;
+        n->victimes = ajouterVictime(n->victimes,vic);
+        
+    }
+
+
+}
+
+Avl* ajouterVehicule(Arbre* a, int vehicule_id, int purpose){
+    
+    a->acdt.vehicules
+
+
+    return a;
+}
+
+Avl* insertionAVL(Arbre* a, int annee, int id, int vehicule_id, Victime c, int purpose, int* h){
     if(a == NULL){
         *(h) = 1;
         Arbre* n = creationAVL(annee,id);
@@ -63,47 +139,20 @@ int main(){
     int annee;
     int annee1;
     int id_max;
-
-
-    Victime v;
-
-    /*
+    int h;
+    Arbre* data = NULL;
+    Victime Vtemp = {0};
 
     fgets(tmp,999,f);
     while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee,&collision_id,&vehicule_id,&temp,&type,&severite,&genre,&naissance,&purpose)==9){
-       
-    Avl* n = insertionCroissante(&pliste,annee-naissance);
-      if(genre==1){
-        n.victime.est_h++;
-      }
-      else if(genre==2){
-        n.victime.est_f++;
-      }
-      else{
-        n.victime.non_def++;
-      }
-      n.victime.age=annee-naissance;
-      if(severite==1){
-        n.victime.indemn++;
-      }
-      if(severite==2){
-        n.victime.dead++;
-      }
-      if(severite==3){
-        n.victime.hurt_small++;
-      }
-      if(severite==4){
-        n.victime.hurt_big++;
-      }
-     }
-
-
-    
-
-    return a;*/
-
+        if(annee-naissance < AGE_MAX && annee-naissance >= 0){
+            Vtemp.type = type;
+            Vtemp.genre = genre;
+            Vtemp.age = annee-naissance;
+            Vtemp.gravite = severite;
+            Arbre* data = insertionAVL(data, collision_id, vehicule_id, Vtemp, purpose, &h);
+       }
+    }
 
     return  0;
 }
-
-
