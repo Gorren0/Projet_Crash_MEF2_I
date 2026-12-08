@@ -1,78 +1,47 @@
-#include<stdlib.h>
-#include<stdio.h>
+#include "crash.h"
 
-Avl *rotationDroite(Avl *a){
-    Avl *pivot=a->fg;
-    a->fg=pivot->fd;
-    pivot->fd=a;
-    return pivot;
-}
-
-Avl *rotationGauche(Avl *a){
-    Avl *pivot=a->fd;
-    a->fd=pivot->fg;
-    pivot->fg=a;
-    return pivot;
-}
-
-Avl *doubleRotationDroite(Avl *a){
-    a->fg=rotationGauche(a->fg);
-    a=rotationDroite(a);
-    return a;
-}
-
-Avl *doubleRotationGauche(Avl *a){
-    a->fd=rotationDroite(a->fd);
-    a=rotationGauche(a);
-    return a;
-}
-
-Avl *equilibrage(Avl *a){
-    if(a->eq==-2){
-            //rotation droite
-        if(a->fg->eq==1){
-            doubleRotationDroite(a);
-        }
-        else{
-            rotationDroite(a);
-        }
-        }
-    
-    if(a->eq==2){
-     a=a->fd->eq == -1 ? doubleRotationGauche(a) : rotationGauche(a);       //rotation gauche
+Arbre* creationAVL(int annee, int id){
+    Arbre* a = malloc(sizeof(Arbre));
+    if(a == NULL){
+        exit(6);
     }
+    a->acdt.annee = annee;  
+    a->acdt.id = id;
+    a->fg = NULL;
+    a->fd = NULL;
+    a->eq = 0;
+
     return a;
+
 }
 
-Avl *insertionAVL(Avl *a,int e,int *h){
-if(a==NULL){
-        *h=1;
-        return creationArbre(e);
-}
-else if(e<a->elemt){
-     a->fg=insertionAVL(a->fg,e,h);
-        *h=-*h;
-}
-       
-
-    else if(e>a->elemt){
-        a->fd=insertionAVL(a->fd,e,h);
+Avl* insertionAVL(Arbre* a, int annee, int id, int vehicule_id, Victime c, int* h){
+    if(a == NULL){
+        *(h) = 1;
+        Arbre* n = creationAVL(annee,id);
+        n = //on rajoute tt le caca des véhicules et victimes;
+        return n;
     }
-        else{
-        *h=0;
+    if(annee < a->acdt.annee){
+        a->fg = insertionAVL(a->fg,e,h);
+        *(h) = -*(h);
+    } else if(e > a->data){
+        a->fd = insertionAVL(a->fd,e,h);
+    } else {
+        *(h) = 0;
         return a;
-}   
-    
-if(*h!=0){
-    a->eq=a->eq+*h;
-    a=equilibrage(a);
-    if(a->eq==0){
-        *h=0;
     }
-        else{
-     *h=1;   
+
+    if(*(h) != 0){
+        a->eq = a->eq + *(h);
+        a = equilibre(a);
+        if(a->eq == 0){
+            *(h) = 0;
+        } else {
+            *(h) = 1;
         }
     }
+
     return a;
 }
 
@@ -94,14 +63,16 @@ int main(){
     int annee;
     int annee1;
     int id_max;
-    Chainon* pliste=NULL;
-  
-    
+
+
+    Victime v;
+
+    /*
 
     fgets(tmp,999,f);
     while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee,&collision_id,&vehicule_id,&temp,&type,&severite,&genre,&naissance,&purpose)==9){
        
-       Avl* n = insertionCroissante(&pliste,annee-naissance);
+    Avl* n = insertionCroissante(&pliste,annee-naissance);
       if(genre==1){
         n.victime.est_h++;
       }
@@ -127,31 +98,12 @@ int main(){
      }
 
 
-      while(deroulement){
-    do{
-            printf("Souhaitez vous rechercher les donnees liee à un crash ? (Y/N) : ");
-            scanf(" %c", &c);
-        } while(c != 'Y' && c != 'y' && c != 'N' && c != 'n');
-        if(c == 'Y' || c == 'y'){
-            do{
-            printf("de quelle annee est le crash que vous souhaitez etudier\n");
-            scanf("%d",&annee1);
-        }while(annee1>=2005 && annee1<=2024);
-               
-        do{
-            printf("saisissez l'id du crash que vous souhaitez étudiez");
-            scanf("%d",&choix0);
-        }while(choix0>0 && choix0<=id_max);
-        
+    
 
-    }  
-      }
-    }
-    {
-            printf("\nSortie du programme");
-            deroulement = 0;
-        }
-        return 0;
-    }
-    return a;
+    return a;*/
+
+
+    return  0;
 }
+
+
