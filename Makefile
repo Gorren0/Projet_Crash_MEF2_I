@@ -1,4 +1,4 @@
-all : exec
+all : crashTech
 
 main.o : mainR.c main.h
 	gcc -o main.o -c mainR.c
