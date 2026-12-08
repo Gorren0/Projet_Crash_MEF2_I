@@ -324,7 +324,7 @@ int main(){
             }
 
         } else {
-            printf("Sortie du programme.");
+            printf("Sortie du programme.\n\n");
             fclose(f);
             free_liste(&pliste);
 
@@ -334,7 +334,7 @@ int main(){
     dd = 1;
     }
 
-        printf("Sortie du programme.");
+        printf("Sortie du programme.\n\n");
         fclose(f);
         free_liste(&pliste);
 
