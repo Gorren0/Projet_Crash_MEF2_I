@@ -1,26 +1,8 @@
-#include<stdlib.h>
-#include<stdio.h>
-#define AGE_MAX 120
-
-typedef struct{
-    int h_pieton;  
-    int f_pieton;
-    int h_passager;
-    int h_conducteur;
-    int f_passager;
-    int f_conducteur;
-    int nd;   
-}Age;
-
-typedef struct chainon{
-    Age data;
-    struct chainon *suivant;
-    int age;
-}Chainon;
+#include "main.h"
 
 Chainon *creationChainon(int age){
-Chainon *n = malloc(sizeof(Chainon));
-    if(n == NULL){
+    Chainon *n = malloc(sizeof(Chainon));
+        if(n == NULL){
         exit(1);
     }
     n->data.h_pieton = 0;
@@ -138,7 +120,7 @@ void AffichageStats(Chainon* pliste, int comparaison, int filtre_genre, int filt
         p = p->suivant;
     }
 
-    printf("\n\n========================================================================");
+    printf("\n========================================================================");
     printf("\n------------------------|  Entre %d et %d ans  |------------------------\n", min, max);
     if(p == NULL || p->age > max){
         printf("\n         Aucune donnée n'est disponible pour cette tranche d'âge\n\n");
@@ -190,12 +172,12 @@ void AffichageStats(Chainon* pliste, int comparaison, int filtre_genre, int filt
             float prct_filtre = (total_filtre/total_global)*100.0;
             printf(" -  Pourcentage de la tranche d'âge sur l'ensemble des âge: %.2f%%\n", prct_filtre);
         } else {
-            printf("\n Aucune donnée n'est disponible pour cette tranche d'âge avec ce filtre\n\n");
+            printf("\n Aucune donnée n'est disponible pour cette tranche d'âge avec ce filtre\n");
         }
         
     }
 
-    printf("\n========================================================================\n\n");
+    printf("\n========================================================================\n");
     return;
 }
 
@@ -215,8 +197,8 @@ void free_liste(Chainon** pliste){
 
 
 
-int main(){
-    FILE*f = fopen("sample1.txt","r");
+int run_age_data(char * nom_fichier){
+    FILE*f = fopen(nom_fichier,"r");
     if(f == NULL){
         exit(1);
     }
@@ -271,6 +253,7 @@ int main(){
     int dd=0;
     char c;
     int i;
+    int v = 0;
 
     while(deroulement){
         int choix_comparaison = 0;
@@ -281,20 +264,28 @@ int main(){
 
         if(dd == 1){
             do{
-            printf("Souhaitez vous consulter les statistiques d'une autre tranche âge ? (Y/N) : ");
+            printf("Souhaitez vous consulter les statistiques d'une autre tranche âge ? (O/N) : ");
             scanf(" %c", &c);
-            } while(c != 'Y' && c != 'y' && c != 'N' && c != 'n');
+            } while(c != 'O' && c != 'o' && c != 'N' && c != 'n');
         } else {
             do{
-                printf("Souhaitez vous consulter les statistiques d'une tranche âge ? (Y/N) : ");
+                if(v){
+                    printf("\033[31mOUI ou NON ? (O/N) : \033[0m");
+                        scanf(" %c", &c);
+
+                } 
+                else {
+                    printf("Souhaitez vous consulter les statistiques d'une tranche âge ? \033[31m(O/N) \033[0m: ");
                 scanf(" %c", &c);
-            } while(c != 'Y' && c != 'y' && c != 'N' && c != 'n');
+                }
+                v = 1;
+            } while(c != 'O' && c != 'o' && c != 'N' && c != 'n');
         }
         
 
-        if(c == 'Y' || c == 'y'){
+        if(c == 'O' || c == 'o'){
             do{
-                printf("De cmb sont les tranches d'âge que vous souhaitez étudier (max: %d) : ", age_maxi);
+                printf("De combien sont les tranches d'âge que vous souhaitez étudier \033[31m(max: %d) \033[0m: ", age_maxi);
                 scanf("%d",&tranche);
             } while(tranche<=0 || tranche > age_maxi);
 
