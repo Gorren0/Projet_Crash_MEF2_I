@@ -41,6 +41,7 @@ Arbre* creationAVL(int annee, int id){
     }
     a->acdt.annee = annee;  
     a->acdt.id = id;
+    a->acdt.vehicules = NULL;
     a->fg = NULL;
     a->fd = NULL;
     a->eq = 0;
@@ -49,63 +50,91 @@ Arbre* creationAVL(int annee, int id){
 
 }
 
-Lvehicule* creationListeVehicules(int vehicule_id, int purpose){
-    Chainon *n = malloc(sizeof(Lvehicule));
+
+Chainon* creationVictime(Victime vic){
+    Chainon* n = malloc(sizeof(Chainon));
+    if(n == NULL){
+        printf("\n\n\n\n\nErreur de malloc\n\n\n\n");
+        exit(16);
+    }
+
+    n->suivant = NULL;
+    n->v.type = vic.type;
+    n->v.genre = vic.genre;
+    n->v.age = vic.age;
+    n->v.gravite = vic.gravite;
+
+    return n;
+}
+
+Chainon* insertionVictime(Chainon* LVictime, Victime vic){
+    Chainon* n = creationVictime(vic);
+    if(LVictime == NULL){
+        return n;
+    }
+    n->suivant = LVictime;
+    return n;
+}
+
+Lvehicule* creationVehicule(int vehicule_id, int purpose){
+    Lvehicule* n = malloc(sizeof(Lvehicule));
         if(n == NULL){
         exit(13);
     }
     n->purpose = purpose;
+    n->id_vehi = vehicule_id;
     n->victimes = NULL;
     n->suivant = NULL;
     
     return n;
 }
 
-Lvehicule* insertionVehicule(Lvehicule* Vliste,int vehicule_id, int purpose, Victime vic){
-    //Lvehicule* n = creationListeVehicules(vehicule_id, purpose);
-    if(Vliste == NULL){
-        return n;
-    }
+Lvehicule* insertionVehiculeEtVictime(Lvehicule* Vliste,int vehicule_id, int purpose, Victime vic){
     Lvehicule* p = Vliste;
     while(p != NULL && p->id_vehi != vehicule_id){
         p = p->suivant;
     }
 
-    if(p->id_vehi == vehicule_id){
-        p->victimes = ajouterVictime(p->victimes,vic);
-        // return peut etre
-    } else {
+    if(p == NULL){
+        Lvehicule* n = creationVehicule(vehicule_id, purpose);
+        n->victimes = insertionVictime(n->victimes,vic);
         n->suivant = Vliste;
-        n->victimes = ajouterVictime(n->victimes,vic);
-        
+        return n;
+    } else if(p->id_vehi == vehicule_id){
+        p->victimes = insertionVictime(p->victimes,vic);
+        return Vliste;
     }
-
 
 }
 
-Avl* ajouterVehicule(Arbre* a, int vehicule_id, int purpose){
-    
-    a->acdt.vehicules
-
-
+Arbre* ajouter(Arbre* a, int vehicule_id, int purpose, Victime vic){
+    a->acdt.vehicules = insertionVehiculeEtVictime(a->acdt.vehicules,vehicule_id,purpose,vic);
     return a;
 }
 
-Avl* insertionAVL(Arbre* a, int annee, int id, int vehicule_id, Victime c, int purpose, int* h){
+Arbre* insertionAVL(Arbre* a, int annee, int crash_id, int vehicule_id, Victime v, int purpose, int* h){
     if(a == NULL){
         *(h) = 1;
-        Arbre* n = creationAVL(annee,id);
-        n = //on rajoute tt le caca des véhicules et victimes;
+        Arbre* n = creationAVL(annee, crash_id);
+        n = ajouter(n, vehicule_id, purpose, v);
         return n;
     }
     if(annee < a->acdt.annee){
-        a->fg = insertionAVL(a->fg,e,h);
         *(h) = -*(h);
-    } else if(e > a->data){
-        a->fd = insertionAVL(a->fd,e,h);
+        a->fg = insertionAVL(a->fg,annee,crash_id,vehicule_id,v,purpose,h);
+    } else if(annee > a->acdt.annee){
+        a->fd = insertionAVL(a->fd,annee,crash_id,vehicule_id,v,purpose,h);
     } else {
-        *(h) = 0;
-        return a;
+        if(crash_id < &->acdt.id_acc){
+            *(h) = -*(h);
+            a->fg = insertionAVL(a->fg,annee,crash_id,vehicule_id,v,purpose,h);
+        } else if(crash_id > &->acdt.id_acc){
+            a->fd = insertionAVL(a->fd,annee,crash_id,vehicule_id,v,purpose,h);
+        } else {
+            *(h) = 0;
+          //  a = ajouter(a,vehicule_id,purpose,v);
+            return a;
+        }
     }
 
     if(*(h) != 0){
@@ -120,6 +149,7 @@ Avl* insertionAVL(Arbre* a, int annee, int id, int vehicule_id, Victime c, int p
 
     return a;
 }
+
 
 int main(){
     FILE*f = fopen("cy_crash_tech_small_shuffled.csv","r");
