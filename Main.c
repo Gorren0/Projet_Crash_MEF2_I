@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #define AGE_MAX 120
 
 
@@ -232,9 +233,7 @@ Arbre* insertionAVL(Arbre* a, int annee, int crash_id, int vehicule_id, Victime 
 
     if(*(h) != 0){
         a->eq = a->eq + *(h);
-        
         a = equilibre(a);
-      
         if(a->eq == 0){
             *(h) = 0;
         } else {
@@ -254,21 +253,85 @@ void afficheInfixe(Arbre * a){
 
 }
 
-int rechercheNoeud(Arbre *a,int crash_id){
 
-    if(a==NULL){
+int rechercheNoeud(Arbre *a,int annee, int crash_id){
+    if(a == NULL){
         return 0;
     }
-    while(a->acdt->id_acc!=crash_id){
-        if(a->acdt->id_acc>crash_id){
-            rechercheNoeud(a->fg,crash_id);
-        }
-        else{
-            rechercheNoeud(a->fd,crash_id);
+    if(annee < a->acdt.annee){
+        rechercheNoeud(a->fg,annee,crash_id);
+    }else if (annee > a->acdt.annee){
+        rechercheNoeud(a->fd,annee,crash_id);
+    } else {
+        if(crash_id < a->acdt.id_acc){
+            rechercheNoeud(a->fg,annee,crash_id);
+        }else if (crash_id >a->acdt.id_acc){
+             rechercheNoeud(a->fd,annee,crash_id);
+        } else {
+            return 1;
         }
     }
-    return 1;
+
 }
+
+Arbre* affectationNoeud(Arbre* a, int annee, int crash_id){
+    if(a == NULL){
+        exit(20);
+    }
+
+    if(annee < a->acdt.annee){
+        affectationNoeud(a->fg,annee,crash_id);
+    }else if (annee > a->acdt.annee){
+        affectationNoeud(a->fd,annee,crash_id);
+    } else {
+        if(crash_id < a->acdt.id_acc){
+            affectationNoeud(a->fg,annee,crash_id);
+        }else if (crash_id >a->acdt.id_acc){
+            affectationNoeud(a->fd,annee,crash_id);
+        } else {
+            return a;
+        }
+    }
+
+}
+
+
+void texteAfficherGenre(int genre, char texte){
+    if(genre == 1){
+        strcpy(texte, "Homme");
+    } else if(genre == 2){
+        strcpy(texte, "Femme");
+    } else {
+        strcpy(texte, "Non déterminé");
+    }
+}
+/*
+éventuellement  rajouter une sécurité si c pas renseigné pouyr chaque fonction texteafficher
+*/
+
+void texteAfficherType(int type, char texte){
+    if(type == 1){
+        strcpy(texte, "Conducteur");
+    } else if(type == 2){
+        strcpy(texte, "Passager");
+    } else {
+        strcpy(texte, "Piéton");
+    }
+}
+
+void texteAfficherSeverite(int severite, char texte){
+    if(severite == 1){
+        strcpy(texte, "Indemne");
+    } else if(severite == 2){
+        strcpy(texte, "Tué");
+    } else if(severite == 3){
+        strcpy(texte, "Blessé grave");
+    } else {
+        strcpy(texte, "Blessé léger");
+    }
+}
+
+
 
 int main(){
     FILE*f = fopen("cy_crash_tech_small_shuffled.csv","r");
@@ -302,21 +365,16 @@ int main(){
             Vtemp.age = annee-naissance;
             Vtemp.gravite = severite;
             data = insertionAVL(data, annee, collision_id, vehicule_id, Vtemp, purpose, &h);
-           /* printf(" \n --------------- \n");
-            afficheInfixe(data);
-            printf(" \n --------------- \n");
-            scanf("%d",&test);*/
        }
 
     }
-afficheInfixe(data);
+    //afficheInfixe(data);
     
-    /*int deroulement = 1;
+    int deroulement = 1;
     int dd=0;
     char c;    
     int v = 0;
-    char genre1[100];
-    char severite1[100];
+    char texte[100];
    
 
      while(deroulement){
@@ -326,71 +384,59 @@ afficheInfixe(data);
      }while(c != 'O' && c != 'o' && c != 'N' && c != 'n');
 
 
+
      if(c == 'O' || c == 'o'){
         int i=1;
             do{
                 printf("En quelle annee c'est passé le crash que vous souhaitez consulter?");
                 scanf("%d",&tranche);
-            } while(tranche<=2024 || tranche >= 2005);
+            } while(choix_annee > 2024 || choix_annee < 2005);
+
              do{
                 printf("Saisissez l'id du crash que vous souhaitez consulter");
-                scanf("%d",&choix_comparaison);
-            }while(!rechercheNoeud(a,choix_comparaison));    
-            Chainon* temp=//fonction de recherche ;                                                      
-            printf("\n\n\n-----------|  Début de l'affichage pour |-----------");
-            while(temp!=NULL){
-                if(temp->acdt.vehicules.victimes->v->genre==1){
-                    genre1=strcpy(genre1,"homme");
-                    if(temp->acdt.vehicules.victimes->v->purpose==1){
-                        severite1="indemne";          
-                    }
-                    else if(temp->acdt.vehicules.victimes->v->purpose==2){
-                        severite1=strcpy(genre1,"tue");
-                    }
-                    else if(temp->acdt.vehicules.victimes->v->purpose==3){
-                        severite1=strcpy(genre1,"blesse grave");
-                    }
-                    else{
-                        severite1=strcpy(genre1,"blesse leger");
-                    }
-                    }
-                else if(temp->acdt.vehicules.victimes->v->age==2){
-                        genre1=strcpy(genre1, "femme");
-                    if(temp->acdt.vehicules.victimes->v->purpose==1){
-                        severite1=strcpy(genre1,"indemne");          
-                    }
-                    else if(temp->acdt.vehicules.victimes->v->purpose==2){
-                        severite1=strcpy(genre1,"tuee");
-                    }
-                    else if(temp->acdt.vehicules.victimes->v->purpose==3){
-                        severite1=strcpy(genre1,"blessee grave");
-                    }
-                    else{
-                        severite1=strcpy(genre1,"blessee leger");
-                    }
-                    }
-                else{
-                        genre1=strcpy(genre1,"non renseigner");
-                         if(a->acdt.vehicules.victimes->v->purpose==1){
-                        severite1=strcpy(genre1,"indemne");          
-                    }
-                    else if(temp->acdt.vehicules.victimes->v->purpose==2){
-                        severite1=strcpy(genre1,"tue");
-                    }
-                    else if(temp->acdt.vehicules.victimes->v->purpose==3){
-                        severite1=strcpy(genre1,"blesse grave");
-                    }
-                    else{
-                        severite1=strcpy(genre1,"blesse leger");
-                    }
-                    }  
-            printf("\n========================================================================");
-            printf("\n------------------------------Vehicule n°%d-----------------------------",temp->acdt.vehicules.id_vehi);   
+                scanf("%d",&choix_id);
+            }while(!rechercheNoeud(a,choix_annee,choix_id));    
+
+            Arbre* temp = affectationNoeud;              
+            Lvehicule* pvehi = temp->acdt.vehicules;
+
+            while(pvehi != NULL){
+                int i = 1;
+                printf("\n========================================================================");
+                printf("\n========================== Vehicule id : %d ==========================",pvehi->id_vehi);   
+                          
+                Chainon* pvic = pvehi->victimes;
+                while(pvic != NULL){
+                    printf("\n------------Victime n°%d------------\n", i);
+
+                    texteAfficherType(pvic->type);
+                    printf("   - Type : %s", );
+
+                    printf("   - Age : %d", pvic->age);
+
+                    texteAfficherGenre(pvic->genre,texte);
+                    printf("   - Genre : %s", texte);
+
+                    texteAfficherSeverite(pvic->gravite,texte);
+                    printf("   - Severite : %s", texte);
+                    
+                    pvic = pvic->suivant;
+                    i++;
+                }
+                pvehi = pvehi->suivant;
+            }
+
+
+            printf("\n\n\n-----------|  Début de l'affichage pour %d : %d|-----------", choix_annee, choix_id);
+            
+
+
             printf("\n -victime n°%d:\n âge:%d\n genre:%s\n severite:%s\n", i, temp->acdt.vehicules.victimes->v->age , genre1 , severite1);
             printf("\n========================================================================");
-            i++;
-            temp=temp->suivant;
-            }
+
+
+
+
         }else {
             deroulement=0;
         }
@@ -401,7 +447,7 @@ afficheInfixe(data);
         fclose(f);
         free_liste(&pliste);
 
+
         return 0;
 }
-
 
