@@ -254,6 +254,22 @@ void afficheInfixe(Arbre * a){
 
 }
 
+int rechercheNoeud(Arbre *a,int crash_id){
+
+    if(a==NULL){
+        return 0;
+    }
+    while(a->acdt->id_acc!=crash_id){
+        if(a->acdt->id_acc>crash_id){
+            rechercheNoeud(a->fg,crash_id);
+        }
+        else{
+            rechercheNoeud(a->fd,crash_id);
+        }
+    }
+    return 1;
+}
+
 int main(){
     FILE*f = fopen("cy_crash_tech_small_shuffled.csv","r");
     if(f == NULL){
