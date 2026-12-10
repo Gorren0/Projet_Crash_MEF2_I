@@ -3,9 +3,6 @@
 #include <string.h>
 #define AGE_MAX 120
 
-//FAUT RAJOUTER LE PURPOSE ET VEHICULE ID
-
-
 typedef struct{
     int type;
     int genre;
@@ -184,22 +181,35 @@ Lvehicule* creationVehicule(int vehicule_id, int purpose){
     return n;
 }
 
-Lvehicule* insertionVehiculeEtVictime(Lvehicule* Vliste,int vehicule_id, int purpose, Victime vic){
-    Lvehicule* p = Vliste;
-    while(p != NULL && p->id_vehi != vehicule_id){
-        p = p->suivant;
-    }
-
-    if(p == NULL){
+Lvehicule* insertionVehiculeEtVictime(Lvehicule* Vliste, int vehicule_id, int purpose, Victime vic)
+{
+    if(Vliste == NULL || vehicule_id < Vliste->id_vehi){
         Lvehicule* n = creationVehicule(vehicule_id, purpose);
-        n->victimes = insertionVictime(n->victimes,vic);
+        n->victimes = insertionVictime(n->victimes, vic);
         n->suivant = Vliste;
         return n;
-    } else if(p->id_vehi == vehicule_id){
-        p->victimes = insertionVictime(p->victimes,vic);
+    }
+
+    if(Vliste->id_vehi == vehicule_id){
+        Vliste->victimes = insertionVictime(Vliste->victimes, vic);
         return Vliste;
     }
 
+    Lvehicule* p = Vliste;
+    while (p->suivant != NULL && p->suivant->id_vehi < vehicule_id){
+        p = p->suivant;
+    }
+    
+    if(p->suivant != NULL && p->suivant->id_vehi == vehicule_id){
+        p->suivant->victimes = insertionVictime(p->suivant->victimes, vic);
+    } else{
+        Lvehicule* n = creationVehicule(vehicule_id, purpose);
+        n->victimes = insertionVictime(n->victimes, vic);
+        n->suivant = p->suivant;
+        p->suivant = n;
+    }
+
+    return Vliste;
 }
 
 Arbre* ajouter(Arbre* a, int vehicule_id, int purpose, Victime vic){
@@ -307,9 +317,7 @@ void texteAfficherGenre(int genre, char* texte){
         strcpy(texte, "Non déterminé");
     }
 }
-/*
-éventuellement  rajouter une sécurité si c pas renseigné pouyr chaque fonction texteafficher
-*/
+
 
 void texteAfficherType(int type, int genre,char* texte){
     if(genre == 1){
@@ -351,7 +359,59 @@ void texteAfficherSeverite(int severite, char* texte){
 
 }
 
+void texteAfficherRaison(int purpose, char* texte){
+    if(purpose == 0 || purpose == -1){
+        strcpy(texte, "Non renseigné");
+    } else if(purpose == 1){
+        strcpy(texte, "Domicile - travail");
+    } else if(purpose == 2){
+        strcpy(texte, "Domicile - ecole");
+    } else if(purpose == 3){
+        strcpy(texte, "Courses");
+    } else if(purpose == 4){
+        strcpy(texte, "Déplacement professionnel");
+    }else if(purpose == 5){
+        strcpy(texte, "Loisirs");
+    } else{
+        strcpy(texte, "Autres");
+    }
+}
 
+void libere_victimes(Chainon** victimes){
+    Chainon* p = *(victimes);
+
+    while(p!=NULL){
+        Chainon* temp = p;
+        p = p->suivant;
+        free(temp);
+    }
+}
+
+void liberer_vehicules(Lvehicule** vehicules){
+    Lvehicule* p =*(vehicules);
+
+    while(p!=NULL){
+        Lvehicule* temp = p;
+        p = p->suivant;
+
+        libere_victimes(&temp->victimes);
+        free(temp);
+    }
+}
+
+void liberer_tout(Arbre** a){
+    if(*(a) == NULL){
+        return;
+    }
+
+    liberer_tout(&(*a)->fg);
+    liberer_tout(&(*a)->fd);
+
+    liberer_vehicules(&(*a)->acdt.vehicules);
+
+    free(*(a));
+
+}
 
 int main(){
     FILE*f = fopen("sample1.txt","r");
@@ -392,6 +452,11 @@ int main(){
        }
 
     }
+
+    if(data == NULL){
+        printf("\n\n\nAucune donnée dans l'arbre\n\n");
+        exit(14);
+    }
     
     int deroulement = 1;
     int dd=0;
@@ -402,7 +467,7 @@ int main(){
 
      while(deroulement){
              do{
-            printf("Souhaitez vous consulter le récapitulatif d'une crash? (O/N) : ");
+            printf("Souhaitez vous consulter le récapitulatif d'un crash? (O/N) : ");
             scanf(" %c", &c);
      }while(c != 'O' && c != 'o' && c != 'N' && c != 'n');
 
@@ -435,11 +500,13 @@ int main(){
             Arbre* temp = affectationNoeud(data,choix_annee,choix_id);              
             Lvehicule* pvehi = temp->acdt.vehicules;
             int i = 1;
-            int a = 1;
 
             while(pvehi != NULL){
-                printf("\n========================= Vehicule %d ==========================\n",a);   
-                          
+                printf("\n========================= Vehicule ID : %d ==========================\n",pvehi->id_vehi);   
+
+                texteAfficherRaison(pvehi->purpose,texte);
+                printf("Raison du déplacement : %s\n", texte);
+
                 Chainon* pvic = pvehi->victimes;
                 while(pvic != NULL){
                     printf("\n------------Victime n°%d------------\n", i);
@@ -458,8 +525,7 @@ int main(){
                     pvic = pvic->suivant;
                     i++;
                 }
-                printf("\n===============================================================");   
-                a++;
+                printf("\n====================================================================");   
                 pvehi = pvehi->suivant;
             }
 
@@ -476,6 +542,7 @@ int main(){
 
         printf("Sortie du programme.\n\n");
         fclose(f);
+        liberer_tout(&data);
 
 
         return 0;
