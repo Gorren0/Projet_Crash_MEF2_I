@@ -4,14 +4,14 @@ int run_year_data(char * nom_fichier){
     printf(" nom : %s \n",nom_fichier);
     Annee a;
     a.nb_crash=0;
-    a.severity_safe=0;
-    a.severity_dead=0;
-    a.severity_hurtbig=0;
-    a.severity_hurtlittle=0;
+    a.gravite_indemne=0;
+    a.gravite_mort=0;
+    a.gravite_grosbobo=0;
+    a.gravite_petitbobo=0;
     Annee year_Data[20];
     for(int i=0; i<20 ;i++){
         year_Data[i]=a;}
-    int annee, collision_id, tmp, tmp_severity;
+    int annee, collision_id, tmp, tmp_gravite;
     char temps[1000];
     FILE*f = fopen(nom_fichier,"r");
     if(f == NULL){
@@ -20,15 +20,15 @@ int run_year_data(char * nom_fichier){
     }
     
     fgets(temps,999,f);
-    while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee,&collision_id,&tmp,&tmp,&tmp,&tmp_severity,&tmp,&tmp,&tmp)==9){
-        if(tmp_severity == 1){
-                year_Data[annee-2005].severity_safe++;
-        } else if(tmp_severity == 2){
-                year_Data[annee-2005].severity_dead++;
-        } else if(tmp_severity == 3){
-                year_Data[annee-2005].severity_hurtbig++;
-        } else if(tmp_severity == 4){
-                year_Data[annee-2005].severity_hurtlittle++;
+    while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee,&collision_id,&tmp,&tmp,&tmp,&tmp_gravite,&tmp,&tmp,&tmp)==9){
+        if(tmp_gravite == 1){
+                year_Data[annee-2005].gravite_indemne++;
+        } else if(tmp_gravite == 2){
+                year_Data[annee-2005].gravite_mort++;
+        } else if(tmp_gravite == 3){
+                year_Data[annee-2005].gravite_grosbobo++;
+        } else if(tmp_gravite == 4){
+                year_Data[annee-2005].gravite_petitbobo++;
         }
             
         if(year_Data[annee-2005].nb_crash < collision_id){
@@ -37,27 +37,19 @@ int run_year_data(char * nom_fichier){
                
     }
 
-    
+    int ch;
     char c;
     int deroulement = 1;
     
     while(deroulement){
-        do{
-            printf("Souhaitez vous consulter les statistiques d'une année ? (Y/N) : ");
-            scanf(" %c", &c);
-        } while(c != 'Y' && c != 'y' && c != 'N' && c != 'n');
-        
-        if(c == 'Y' || c == 'y'){
-            do{
-                printf("\nQuelle année afficher (2005-2024) ? : ");
-                scanf("%d", &annee);
-            } while(annee < 2005 || annee > 2024);
+        if(lire_oui_non("Souhaitez vous consulter les statistiques d'une année ? (O/N) : ")){
+            annee=lire_entier_borne("\nQuelle année afficher (2005-2024) ? : " ,2005,2024);
             printf("\n--------- Statistiques de l'année %d ------------\n", annee);
             printf("\n  - Nombre de crash : %d", year_Data[annee-2005].nb_crash);
-            printf("\n  - Nombre de victimes indemnes : %d", year_Data[annee-2005].severity_safe);
-            printf("\n  - Nombre de blessés légers : %d", year_Data[annee-2005].severity_hurtlittle);
-            printf("\n  - Nombre de blessés graves : %d", year_Data[annee-2005].severity_hurtbig);
-            printf("\n  - Nombre de décès : %d", year_Data[annee-2005].severity_dead);
+            printf("\n  - Nombre de victimes indemnes : %d", year_Data[annee-2005].gravite_indemne);
+            printf("\n  - Nombre de blessés légers : %d", year_Data[annee-2005].gravite_petitbobo);
+            printf("\n  - Nombre de blessés graves : %d", year_Data[annee-2005].gravite_grosbobo);
+            printf("\n  - Nombre de décès : %d", year_Data[annee-2005].gravite_mort);
             printf("\n\n----------------------------------------------------\n");
         } else {
             printf("\nSortie du programme");
