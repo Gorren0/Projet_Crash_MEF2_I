@@ -383,8 +383,11 @@ afficheInfixe(data);
                     else{
                         severite1=strcpy(genre1,"blesse leger");
                     }
-                    }   
-            printf("\n victime n°%d:\n âge:%d\n genre:%s\n severite:%s\n", i, temp->acdt.vehicules.victimes->v->age , genre1 , severite1);
+                    }  
+            printf("\n========================================================================");
+            printf("\n------------------------------Vehicule n°%d-----------------------------",temp->acdt.vehicules.id_vehi);   
+            printf("\n -victime n°%d:\n âge:%d\n genre:%s\n severite:%s\n", i, temp->acdt.vehicules.victimes->v->age , genre1 , severite1);
+            printf("\n========================================================================");
             i++;
             temp=temp->suivant;
             }
