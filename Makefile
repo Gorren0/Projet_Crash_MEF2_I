@@ -9,5 +9,8 @@ year_data.o : year_data.c main.h
 age_data.o : age_data.c main.h
 	gcc -o age_data.o -c age_data.c
 
-crashTech : main.o year_data.o age_data.o
+verife.o : verife.c main.h
+	gcc -o verife.o -c verife.c
+
+crashTech : main.o year_data.o age_data.o verife.o
 	gcc *.o -o crashTech
