@@ -413,7 +413,7 @@ int main(){
                 while(pvic != NULL){
                     printf("\n------------Victime n°%d------------\n", i);
 
-                    texteAfficherType(pvic->type);
+                    texteAfficherType(pvic->type, texte);
                     printf("   - Type : %s", );
 
                     printf("   - Age : %d", pvic->age);
