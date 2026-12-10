@@ -3,14 +3,18 @@
 #include<string.h>
 #define AGE_MAX 120
 
+int lire_oui_non(char *prompt);
+
+int lire_entier_borne(char * prompt,int min ,int max);
+
 int run_year_data(char * nom_fichier);
 
 typedef struct{
     int nb_crash;
-    int severity_safe;
-    int severity_dead;
-    int severity_hurtlittle;
-    int severity_hurtbig;
+    int gravite_indemne;
+    int gravite_mort;
+    int gravite_petitbobo;
+    int gravite_grosbobo;
 }Annee;
 
 int run_age_data(char * nom_fichier);
@@ -45,5 +49,4 @@ int nombre_total_victimes(Chainon* pliste, int filtre_genre, int filtre_type, in
 
 void AffichageStats(Chainon* pliste, int comparaison, int filtre_genre, int filtre_type, int min, int max);
 
-void free_liste(Chainon** pliste);
-
+void libere_liste(Chainon** pliste);
