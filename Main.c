@@ -3,6 +3,8 @@
 #include <string.h>
 #define AGE_MAX 120
 
+//FAUT RAJOUTER LE PURPOSE ET VEHICULE ID
+
 
 typedef struct{
     int type;
