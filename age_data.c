@@ -183,7 +183,7 @@ void AffichageStats(Chainon* pliste, int comparaison, int filtre_genre, int filt
 
 
 
-void free_liste(Chainon** pliste){
+void libere_liste(Chainon** pliste){
     Chainon* p = *(pliste);
 
     while(p!=NULL){
@@ -191,11 +191,7 @@ void free_liste(Chainon** pliste){
         p = p->suivant;
         free(temp);
     }
-    
-
 }
-
-
 
 int run_age_data(char * nom_fichier){
     FILE*f = fopen(nom_fichier,"r");
@@ -209,9 +205,6 @@ int run_age_data(char * nom_fichier){
     int temp;
     int annee;
     Chainon* pliste = NULL;
-  
-    
-
     fgets(tmp,999,f);
     while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee,&temp,&temp,&temp,&type,&temp,&genre,&naissance,&temp)==9){
        if(annee-naissance <= AGE_MAX && annee-naissance >= 0){
@@ -234,14 +227,11 @@ int run_age_data(char * nom_fichier){
                 }
                 else if(type==3){
                     n->data.f_pieton++;
-                }
-                
-                
+                }   
             } else {
                 n->data.nd++;
             }
-        }
-       
+        }    
     }
     if(pliste == NULL){
         printf("Le fichier est vide");
@@ -262,47 +252,11 @@ int run_age_data(char * nom_fichier){
         int choix03 = 0;
         int tranche = 0;
 
-        if(dd == 1){
-            do{
-            printf("Souhaitez vous consulter les statistiques d'une autre tranche âge ? (O/N) : ");
-            scanf(" %c", &c);
-            } while(c != 'O' && c != 'o' && c != 'N' && c != 'n');
-        } else {
-            do{
-                if(v){
-                    printf("\033[31mOUI ou NON ? (O/N) : \033[0m");
-                        scanf(" %c", &c);
-
-                } 
-                else {
-                    printf("Souhaitez vous consulter les statistiques d'une tranche âge ? \033[31m(O/N) \033[0m: ");
-                scanf(" %c", &c);
-                }
-                v = 1;
-            } while(c != 'O' && c != 'o' && c != 'N' && c != 'n');
-        }
-        
-
-        if(c == 'O' || c == 'o'){
-            do{
-                printf("De combien sont les tranches d'âge que vous souhaitez étudier \033[31m(max: %d) \033[0m: ", age_maxi);
-                scanf("%d",&tranche);
-            } while(tranche<=0 || tranche > age_maxi);
-
-            do{
-                printf("\nSouhaitez vous voir les statistiques :\n             1 - De genre\n             2 - De type de victimes\n\nChoix : ");
-                scanf("%d",&choix_comparaison);
-            }while(choix_comparaison!=1 && choix_comparaison!=2);
-
-            do{
-                printf("\nQuel genre afficher :\n             1 - Femmes uniquement\n             2 - Hommes uniquement\n             3 - Les deux\n\nChoix : ");
-                scanf("%d",&choixf_genre);
-            }while(choixf_genre!=1 && choixf_genre!=2 && choixf_genre!=3);
-
-            do{
-                printf("\nQuel type d'usager choisir :\n             1 - Conducteurs\n             2 - Passager:\n             3 - Pieton\n             4 - Tous\n\nChoix : ");
-                scanf("%d",&choixf_type);
-            }while(choixf_type!=1 && choixf_type!=2 && choixf_type!=3 &&choixf_type!=4);            
+        if(lire_oui_non("Souhaitez vous consulter les statistiques d'une tranche âge ? (O/N) :")){
+            tranche=lire_entier_borne("De combien sont les tranches d'âge que vous souhaitez étudier ?", 1, age_maxi);
+            choix_comparaison=lire_entier_borne("\nSouhaitez vous voir les statistiques :\n             1 - De genre\n             2 - De type de victimes\n\nChoix :", 1,2);
+            choixf_genre=lire_entier_borne("\nQuel genre afficher :\n             1 - Femmes uniquement\n             2 - Hommes uniquement\n             3 - Les deux\n\nChoix :", 1,3);
+            choixf_type=lire_entier_borne("\nQuel type d'usager choisir :\n             1 - Conducteurs\n             2 - Passager:\n             3 - Pieton\n             4 - Tous\n\nChoix : ",1,4);
 
             printf("\n\n\n-----------|  Début de l'affichage pour tranche de %d ans  |-----------", tranche);
 
@@ -317,17 +271,17 @@ int run_age_data(char * nom_fichier){
         } else {
             printf("Sortie du programme.\n\n");
             fclose(f);
-            free_liste(&pliste);
+            libere_liste(&pliste);
 
             return 0;
         }
     printf("\n\n-------------|  Fin de l'affichage pour tranche de %d ans  |-------------\n\n\n\n", tranche);
-    dd = 1;
+
     }
 
         printf("Sortie du programme.\n\n");
         fclose(f);
-        free_liste(&pliste);
+        libere_liste(&pliste);
 
         return 0;
 }
