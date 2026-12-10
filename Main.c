@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#define AGE_MAX 120
 
 
 typedef struct{
@@ -34,13 +35,104 @@ typedef struct arbre{
     int eq;
 } Arbre;
 
+int min1(int a, int b){
+    return (a > b) ? b:a;
+}
+
+
+int min2(int a,int b,int c){
+    if(a <= b && a <= c){
+        return a;
+    } else if(b <= a && b <= c){
+        return b;
+    } else {
+        return c;
+    }
+}
+
+int max1(int a,int b){
+    return (a > b) ? a:b;
+}
+
+int max2(int a,int b,int c){
+    if(a >= b && a >= c){
+        return a;
+    } else if(b >= a && b >= c){
+        return b;
+    } else {
+        return c;
+    }
+}
+
+Arbre* RD(Arbre* a){
+    Arbre* pivot = a->fg;
+    a->fg = pivot->fd;
+    pivot->fd = a;
+
+    int eq_a = a->eq;
+    int eq_p = pivot->eq;
+
+    a->eq = eq_a - min1(eq_p,0) + 1;
+    pivot->eq = max2(eq_a+2,eq_a+eq_p+2,eq_p+1);
+    
+    return pivot;
+}
+
+Arbre* RG(Arbre* a){
+    Arbre* pivot = a->fd;
+    a->fd = pivot->fg;
+    pivot->fg = a;
+
+    int eq_a = a->eq;
+    int eq_p = pivot->eq;
+
+    a->eq = eq_a - max1(eq_p,0) -1;
+    pivot->eq = min2(eq_a-2,eq_a+eq_p-2,eq_p-1);
+    
+    return pivot;
+}
+
+Arbre* DRD(Arbre* a){
+    a->fg = RG(a->fg);
+    a = RD(a);
+
+    return a;
+}
+
+Arbre* DRG(Arbre* a){
+    a->fd = RD(a->fd);
+    a = RG(a);
+
+    return a;
+}
+
+Arbre* equilibre(Arbre* a){
+    if(a->eq == -2){
+        if(a->fg->eq == 1 || a->fg->eq == 0){
+            a = DRD(a);
+        } else if(a->fg->eq == -1){
+            a = RD(a);
+        }
+    }
+    if(a->eq == 2){
+        if(a->fd->eq == 1 || a->fd->eq == 0  ){
+            a = RG(a);
+        } else if(a->fd->eq == -1){
+            a = DRG(a);
+        }
+    }
+    return a;
+}
+
+
 Arbre* creationAVL(int annee, int id){
     Arbre* a = malloc(sizeof(Arbre));
     if(a == NULL){
         exit(6);
     }
+
     a->acdt.annee = annee;  
-    a->acdt.id = id;
+    a->acdt.id_acc = id;
     a->acdt.vehicules = NULL;
     a->fg = NULL;
     a->fd = NULL;
@@ -97,11 +189,11 @@ Lvehicule* insertionVehiculeEtVictime(Lvehicule* Vliste,int vehicule_id, int pur
 
     if(p == NULL){
         Lvehicule* n = creationVehicule(vehicule_id, purpose);
-        n->victimes = insertionVictime(n->victimes,vic);
+        //n->victimes = insertionVictime(n->victimes,vic);
         n->suivant = Vliste;
         return n;
     } else if(p->id_vehi == vehicule_id){
-        p->victimes = insertionVictime(p->victimes,vic);
+        //p->victimes = insertionVictime(p->victimes,vic);
         return Vliste;
     }
 
@@ -116,19 +208,20 @@ Arbre* insertionAVL(Arbre* a, int annee, int crash_id, int vehicule_id, Victime 
     if(a == NULL){
         *(h) = 1;
         Arbre* n = creationAVL(annee, crash_id);
-        n = ajouter(n, vehicule_id, purpose, v);
+        //n = ajouter(n, vehicule_id, purpose, v);
         return n;
     }
     if(annee < a->acdt.annee){
-        *(h) = -*(h);
         a->fg = insertionAVL(a->fg,annee,crash_id,vehicule_id,v,purpose,h);
+        *(h) = -*(h);
     } else if(annee > a->acdt.annee){
+       
         a->fd = insertionAVL(a->fd,annee,crash_id,vehicule_id,v,purpose,h);
     } else {
-        if(crash_id < &->acdt.id_acc){
-            *(h) = -*(h);
+        if(crash_id < a->acdt.id_acc){      
             a->fg = insertionAVL(a->fg,annee,crash_id,vehicule_id,v,purpose,h);
-        } else if(crash_id > &->acdt.id_acc){
+            *(h) = -*(h);
+        } else if(crash_id > a->acdt.id_acc){
             a->fd = insertionAVL(a->fd,annee,crash_id,vehicule_id,v,purpose,h);
         } else {
             *(h) = 0;
@@ -139,7 +232,9 @@ Arbre* insertionAVL(Arbre* a, int annee, int crash_id, int vehicule_id, Victime 
 
     if(*(h) != 0){
         a->eq = a->eq + *(h);
+        
         a = equilibre(a);
+      
         if(a->eq == 0){
             *(h) = 0;
         } else {
@@ -150,12 +245,20 @@ Arbre* insertionAVL(Arbre* a, int annee, int crash_id, int vehicule_id, Victime 
     return a;
 }
 
+void afficheInfixe(Arbre * a){
+    if(a!=NULL){
+        afficheInfixe(a->fg);
+        printf(" annnee : %d  id: %d eq : %d \n", a->acdt.annee, a->acdt.id_acc, a->eq);
+        afficheInfixe(a->fd);
+    }
+
+}
 
 int main(){
     FILE*f = fopen("cy_crash_tech_small_shuffled.csv","r");
     if(f == NULL){
         printf("erreur1");
-        exit(1);
+        exit(1); 
     }
     char tmp[1000];
     int type;
@@ -172,18 +275,27 @@ int main(){
     int h;
     Arbre* data = NULL;
     Victime Vtemp = {0};
+    int test;
 
     fgets(tmp,999,f);
     while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee,&collision_id,&vehicule_id,&temp,&type,&severite,&genre,&naissance,&purpose)==9){
         if(annee-naissance < AGE_MAX && annee-naissance >= 0){
+            
             Vtemp.type = type;
             Vtemp.genre = genre;
             Vtemp.age = annee-naissance;
             Vtemp.gravite = severite;
-            Arbre* data = insertionAVL(data, collision_id, vehicule_id, Vtemp, purpose, &h);
+            data = insertionAVL(data, annee, collision_id, vehicule_id, Vtemp, purpose, &h);
+           /* printf(" \n --------------- \n");
+            afficheInfixe(data);
+            printf(" \n --------------- \n");
+            scanf("%d",&test);*/
        }
+
     }
- int deroulement = 1;
+afficheInfixe(data);
+    
+    /*int deroulement = 1;
     int dd=0;
     char c;    
     int v = 0;
@@ -207,7 +319,7 @@ int main(){
              do{
                 printf("Saisissez l'id du crash que vous souhaitez consulter");
                 scanf("%d",&choix_comparaison);
-            }while(/*mettre une condition pour que ce soit un id valide*/);    
+            }while(//mettre une condition pour que ce soit un id valide);    
             Chainon* temp=//fonction de recherche ;                                                      
             printf("\n\n\n-----------|  Début de l'affichage pour |-----------");
             while(temp!=NULL){
@@ -269,6 +381,7 @@ int main(){
         printf("Sortie du programme.\n\n");
         fclose(f);
         free_liste(&pliste);
+*/
 
         return 0;
 }
