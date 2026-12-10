@@ -309,32 +309,50 @@ void texteAfficherGenre(int genre, char* texte){
 éventuellement  rajouter une sécurité si c pas renseigné pouyr chaque fonction texteafficher
 */
 
-void texteAfficherType(int type, char* texte){
-    if(type == 1){
-        strcpy(texte, "Conducteur");
-    } else if(type == 2){
-        strcpy(texte, "Passager");
+void texteAfficherType(int type, int genre,char* texte){
+    if(genre == 1){
+        if(type == 1){
+            strcpy(texte, "Conducteur");
+        } else if(type == 2){
+            strcpy(texte, "Passager");
+        } else if(type == 3){
+            strcpy(texte, "Piéton");
+        } else {
+            strcpy(texte, "Type non-déterminé");
+        }
     } else {
-        strcpy(texte, "Piéton");
+        if(type == 1){
+            strcpy(texte, "Conductrice");
+        } else if(type == 2){
+            strcpy(texte, "Passagère");
+        } else if(type == 3){
+            strcpy(texte, "Piétonne");
+        } else {
+            strcpy(texte, "Type non déterminé");
+        }
     }
+    
 }
 
 void texteAfficherSeverite(int severite, char* texte){
     if(severite == 1){
         strcpy(texte, "Indemne");
     } else if(severite == 2){
-        strcpy(texte, "Tué");
+        strcpy(texte, "Décés");
     } else if(severite == 3){
-        strcpy(texte, "Blessé grave");
+        strcpy(texte, "Blessures graves");
+    } else if(severite == 4){
+        strcpy(texte, "Blessures légères");
     } else {
-        strcpy(texte, "Blessé léger");
+        strcpy(texte, "Severité non déterminée");
     }
+
 }
 
 
 
 int main(){
-    FILE*f = fopen("mjzenqf","r");
+    FILE*f = fopen("sample1.txt","r");
     if(f == NULL){
         printf("erreur1");
         exit(1); 
@@ -415,15 +433,16 @@ int main(){
             Arbre* temp = affectationNoeud(data,choix_annee,choix_id);              
             Lvehicule* pvehi = temp->acdt.vehicules;
             int i = 1;
-            
+            int a = 1;
+
             while(pvehi != NULL){
-                printf("\n======================= Vehicule id : %d =======================",pvehi->id_vehi);   
+                printf("\n========================= Vehicule %d ==========================\n",a);   
                           
                 Chainon* pvic = pvehi->victimes;
                 while(pvic != NULL){
                     printf("\n------------Victime n°%d------------\n", i);
 
-                    texteAfficherType(pvic->v.type, texte);
+                    texteAfficherType(pvic->v.type, pvic->v.genre, texte);
                     printf("   - Type : %s\n", texte);
 
                     printf("   - Age : %d\n", pvic->v.age);
@@ -438,6 +457,7 @@ int main(){
                     i++;
                 }
                 printf("\n===============================================================");   
+                a++;
                 pvehi = pvehi->suivant;
             }
 
