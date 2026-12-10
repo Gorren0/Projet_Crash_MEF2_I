@@ -386,7 +386,6 @@ int main(){
 
 
      if(c == 'O' || c == 'o'){
-        int i=1;
             do{
                 printf("En quelle annee c'est passé le crash que vous souhaitez consulter?");
                 scanf("%d",&tranche);
@@ -396,6 +395,11 @@ int main(){
                 printf("Saisissez l'id du crash que vous souhaitez consulter");
                 scanf("%d",&choix_id);
             }while(!rechercheNoeud(a,choix_annee,choix_id));    
+
+
+            printf("\n\n\n-----------|  Début de l'affichage pour %d : %d|-----------", choix_annee, choix_id);
+
+
 
             Arbre* temp = affectationNoeud;              
             Lvehicule* pvehi = temp->acdt.vehicules;
@@ -426,21 +430,12 @@ int main(){
                 pvehi = pvehi->suivant;
             }
 
-
-            printf("\n\n\n-----------|  Début de l'affichage pour %d : %d|-----------", choix_annee, choix_id);
-            
-
-
-            printf("\n -victime n°%d:\n âge:%d\n genre:%s\n severite:%s\n", i, temp->acdt.vehicules.victimes->v->age , genre1 , severite1);
-            printf("\n========================================================================");
-
-
-
+            printf("\n\n-------------|  Fin de l'affichage  |-------------\n\n\n\n", tranche);
 
         }else {
             deroulement=0;
         }
-    printf("\n\n-------------|  Fin de l'affichage  |-------------\n\n\n\n", tranche);
+    
     }
 
         printf("Sortie du programme.\n\n");
