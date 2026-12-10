@@ -190,11 +190,11 @@ Lvehicule* insertionVehiculeEtVictime(Lvehicule* Vliste,int vehicule_id, int pur
 
     if(p == NULL){
         Lvehicule* n = creationVehicule(vehicule_id, purpose);
-        //n->victimes = insertionVictime(n->victimes,vic);
+        n->victimes = insertionVictime(n->victimes,vic);
         n->suivant = Vliste;
         return n;
     } else if(p->id_vehi == vehicule_id){
-        //p->victimes = insertionVictime(p->victimes,vic);
+        p->victimes = insertionVictime(p->victimes,vic);
         return Vliste;
     }
 
@@ -209,7 +209,7 @@ Arbre* insertionAVL(Arbre* a, int annee, int crash_id, int vehicule_id, Victime 
     if(a == NULL){
         *(h) = 1;
         Arbre* n = creationAVL(annee, crash_id);
-        //n = ajouter(n, vehicule_id, purpose, v);
+        n = ajouter(n, vehicule_id, purpose, v);
         return n;
     }
     if(annee < a->acdt.annee){
@@ -226,7 +226,7 @@ Arbre* insertionAVL(Arbre* a, int annee, int crash_id, int vehicule_id, Victime 
             a->fd = insertionAVL(a->fd,annee,crash_id,vehicule_id,v,purpose,h);
         } else {
             *(h) = 0;
-          //  a = ajouter(a,vehicule_id,purpose,v);
+            a = ajouter(a,vehicule_id,purpose,v);
             return a;
         }
     }
@@ -372,7 +372,6 @@ int main(){
        }
 
     }
-    //afficheInfixe(data);
     
     int deroulement = 1;
     int dd=0;
@@ -408,42 +407,44 @@ int main(){
                 }
             }  
             
-
-
-            printf("\n\n------------------------------------------|  Début de l'affichage pour %d : %d|------------------------------------------", choix_annee, choix_id);
-
+            printf("\n\n|================================================================================================================================|");
+            printf("\n|============================================== Début de l'affichage pour %d : %d ==============================================|", choix_annee, choix_id);
+            printf("\n|================================================================================================================================|\n\n\n");
 
 
             Arbre* temp = affectationNoeud(data,choix_annee,choix_id);              
             Lvehicule* pvehi = temp->acdt.vehicules;
-
+            
             while(pvehi != NULL){
                 int i = 1;
-                printf("\n========================================================================");
-                printf("\n========================== Vehicule id : %d ==========================",pvehi->id_vehi);   
+                printf("\n======================= Vehicule id : %d =======================",pvehi->id_vehi);   
                           
                 Chainon* pvic = pvehi->victimes;
                 while(pvic != NULL){
                     printf("\n------------Victime n°%d------------\n", i);
 
                     texteAfficherType(pvic->v.type, texte);
-                    printf("   - Type : %s", texte);
+                    printf("   - Type : %s\n", texte);
 
-                    printf("   - Age : %d", pvic->v.age);
+                    printf("   - Age : %d\n", pvic->v.age);
 
                     texteAfficherGenre(pvic->v.genre,texte);
-                    printf("   - Genre : %s", texte);
+                    printf("   - Genre : %s\n", texte);
 
                     texteAfficherSeverite(pvic->v.gravite,texte);
-                    printf("   - Severite : %s", texte);
+                    printf("   - Severite : %s\n", texte);
                     
                     pvic = pvic->suivant;
                     i++;
                 }
+                printf("\n===============================================================");   
                 pvehi = pvehi->suivant;
             }
 
-            printf("\n\n------------------------------------------|  Fin de l'affichage pour %d : %d|------------------------------------------\n\n", choix_annee, choix_id);
+            printf("\n\n|================================================================================================================================|");
+            printf("\n\n|============================================== Fin de l'affichage pour %d : %d ==============================================|", choix_annee, choix_id);
+            printf("\n\n|================================================================================================================================|");
+
 
         }else {
             deroulement=0;
