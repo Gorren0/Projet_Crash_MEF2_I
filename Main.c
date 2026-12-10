@@ -414,7 +414,7 @@ int main(){
                     printf("\n------------Victime n°%d------------\n", i);
 
                     texteAfficherType(pvic->type, texte);
-                    printf("   - Type : %s", );
+                    printf("   - Type : %s", texte);
 
                     printf("   - Age : %d", pvic->age);
 
