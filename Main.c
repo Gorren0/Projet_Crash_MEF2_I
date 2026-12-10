@@ -296,7 +296,7 @@ Arbre* affectationNoeud(Arbre* a, int annee, int crash_id){
 }
 
 
-void texteAfficherGenre(int genre, char texte){
+void texteAfficherGenre(int genre, char* texte){
     if(genre == 1){
         strcpy(texte, "Homme");
     } else if(genre == 2){
@@ -309,7 +309,7 @@ void texteAfficherGenre(int genre, char texte){
 éventuellement  rajouter une sécurité si c pas renseigné pouyr chaque fonction texteafficher
 */
 
-void texteAfficherType(int type, char texte){
+void texteAfficherType(int type, char* texte){
     if(type == 1){
         strcpy(texte, "Conducteur");
     } else if(type == 2){
@@ -319,7 +319,7 @@ void texteAfficherType(int type, char texte){
     }
 }
 
-void texteAfficherSeverite(int severite, char texte){
+void texteAfficherSeverite(int severite, char* texte){
     if(severite == 1){
         strcpy(texte, "Indemne");
     } else if(severite == 2){
@@ -352,6 +352,10 @@ int main(){
     int annee1;
     int id_max;
     int h;
+    int choix_annee;
+    int choix_id;
+
+
     Arbre* data = NULL;
     Victime Vtemp = {0};
     int test;
@@ -386,22 +390,31 @@ int main(){
 
 
      if(c == 'O' || c == 'o'){
-            do{
-                printf("En quelle annee c'est passé le crash que vous souhaitez consulter?");
-                scanf("%d",&tranche);
-            } while(choix_annee > 2024 || choix_annee < 2005);
+            int estla = 0;
+            while(!estla){
+                do{
+                    printf("En quelle annee c'est passé le crash que vous souhaitez consulter : ");
+                    scanf("%d",&choix_annee);
+                } while(choix_annee > 2024 || choix_annee < 2005);
 
-             do{
-                printf("Saisissez l'id du crash que vous souhaitez consulter");
-                scanf("%d",&choix_id);
-            }while(!rechercheNoeud(a,choix_annee,choix_id));    
+                do{
+                    printf("Saisissez l'id du crash que vous souhaitez consulter : ");
+                    scanf("%d",&choix_id);
+                }while(choix_id < 0);
+
+                estla = rechercheNoeud(data,choix_annee,choix_id);
+                if(!estla){
+                    printf("\nCe crash n'existe pas\n\n");
+                }
+            }  
+            
 
 
-            printf("\n\n\n-----------|  Début de l'affichage pour %d : %d|-----------", choix_annee, choix_id);
+            printf("\n\n------------------------------------------|  Début de l'affichage pour %d : %d|------------------------------------------", choix_annee, choix_id);
 
 
 
-            Arbre* temp = affectationNoeud;              
+            Arbre* temp = affectationNoeud(data,choix_annee,choix_id);              
             Lvehicule* pvehi = temp->acdt.vehicules;
 
             while(pvehi != NULL){
@@ -413,15 +426,15 @@ int main(){
                 while(pvic != NULL){
                     printf("\n------------Victime n°%d------------\n", i);
 
-                    texteAfficherType(pvic->type, texte);
+                    texteAfficherType(pvic->v.type, texte);
                     printf("   - Type : %s", texte);
 
-                    printf("   - Age : %d", pvic->age);
+                    printf("   - Age : %d", pvic->v.age);
 
-                    texteAfficherGenre(pvic->genre,texte);
+                    texteAfficherGenre(pvic->v.genre,texte);
                     printf("   - Genre : %s", texte);
 
-                    texteAfficherSeverite(pvic->gravite,texte);
+                    texteAfficherSeverite(pvic->v.gravite,texte);
                     printf("   - Severite : %s", texte);
                     
                     pvic = pvic->suivant;
@@ -430,7 +443,7 @@ int main(){
                 pvehi = pvehi->suivant;
             }
 
-            printf("\n\n-------------|  Fin de l'affichage  |-------------\n\n\n\n", tranche);
+            printf("\n\n------------------------------------------|  Fin de l'affichage pour %d : %d|------------------------------------------\n\n", choix_annee, choix_id);
 
         }else {
             deroulement=0;
@@ -440,7 +453,6 @@ int main(){
 
         printf("Sortie du programme.\n\n");
         fclose(f);
-        free_liste(&pliste);
 
 
         return 0;
