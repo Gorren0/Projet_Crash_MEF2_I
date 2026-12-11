@@ -1,7 +1,7 @@
 #include "main.h"
 
-Chainon *creationChainon(int age){
-    Chainon *n = malloc(sizeof(Chainon));
+Chainonage *creationChainon(int age){
+    Chainonage *n = malloc(sizeof(Chainonage));
         if(n == NULL){
         exit(1);
     }
@@ -19,13 +19,13 @@ Chainon *creationChainon(int age){
     return n;
 }
 
-Chainon* insertionCroissante(Chainon** pliste, int age){
+Chainonage* insertionCroissante(Chainonage** pliste, int age){
     if(*pliste == NULL){
         *pliste = creationChainon(age);
         return *pliste;
     }
     if((*pliste)->age > age){
-        Chainon* n = creationChainon(age);
+        Chainonage* n = creationChainon(age);
         n->suivant = *pliste;
         *pliste = n;
         return *pliste;
@@ -33,7 +33,7 @@ Chainon* insertionCroissante(Chainon** pliste, int age){
         return *pliste;
     }
 
-    Chainon* p = *pliste;
+    Chainonage* p = *pliste;
     while(p->suivant != NULL && p->suivant->age <= age){
         p = p->suivant;
     }
@@ -41,7 +41,7 @@ Chainon* insertionCroissante(Chainon** pliste, int age){
         return p;
     }
 
-    Chainon* n = creationChainon(age);
+    Chainonage* n = creationChainon(age);
     n->suivant = p->suivant;
     p->suivant = n;
 
@@ -50,11 +50,11 @@ Chainon* insertionCroissante(Chainon** pliste, int age){
 }
 
 
-int age_maximum(Chainon *pliste){
+int age_maximum(Chainonage *pliste){
     if(pliste==NULL){
         return 0;
     }
-    Chainon *p=pliste;
+    Chainonage *p=pliste;
     while(p->suivant != NULL){
         p = p->suivant;
     }
@@ -62,9 +62,9 @@ int age_maximum(Chainon *pliste){
     return p->age;
 }
 
-float calcul_total_femme(Chainon* pliste, int min, int max){
+float calcul_total_femme(Chainonage* pliste, int min, int max){
     float f = 0;
-    Chainon* p = pliste;
+    Chainonage* p = pliste;
     while(p != NULL && p->age < min){
         p = p->suivant;
     }
@@ -76,9 +76,9 @@ float calcul_total_femme(Chainon* pliste, int min, int max){
     return f;
 }
 
-int nombre_total_victimes(Chainon* pliste, int filtre_genre, int filtre_type, int min, int max){
+int nombre_total_victimes(Chainonage* pliste, int filtre_genre, int filtre_type, int min, int max){
     int total = 0;
-    Chainon* p = pliste;
+    Chainonage* p = pliste;
     while(p!=NULL && p->age < min){
         p = p->suivant;
     }
@@ -109,13 +109,13 @@ int nombre_total_victimes(Chainon* pliste, int filtre_genre, int filtre_type, in
     return total;
 }
 
-void AffichageStats(Chainon* pliste, int comparaison, int filtre_genre, int filtre_type, int min, int max){
+void AffichageStats(Chainonage* pliste, int comparaison, int filtre_genre, int filtre_type, int min, int max){
     if(pliste == NULL){
         printf("\n\nLe fichier est vide\n");
         exit(3);
     }
     
-    Chainon* p = pliste;
+    Chainonage* p = pliste;
     while(p!=NULL && p->age < min){
         p = p->suivant;
     }
@@ -183,15 +183,19 @@ void AffichageStats(Chainon* pliste, int comparaison, int filtre_genre, int filt
 
 
 
-void libere_liste(Chainon** pliste){
-    Chainon* p = *(pliste);
+void libere_liste(Chainonage** pliste){
+    Chainonage* p = *(pliste);
 
     while(p!=NULL){
-        Chainon* temp = p;
+        Chainonage* temp = p;
         p = p->suivant;
         free(temp);
     }
+    
+
 }
+
+
 
 int run_age_data(char * nom_fichier){
     FILE*f = fopen(nom_fichier,"r");
@@ -204,11 +208,14 @@ int run_age_data(char * nom_fichier){
     int naissance;
     int temp;
     int annee;
-    Chainon* pliste = NULL;
+    Chainonage* pliste = NULL;
+  
+    
+
     fgets(tmp,999,f);
     while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee,&temp,&temp,&temp,&type,&temp,&genre,&naissance,&temp)==9){
        if(annee-naissance <= AGE_MAX && annee-naissance >= 0){
-            Chainon* n = insertionCroissante(&pliste,annee-naissance);
+            Chainonage* n = insertionCroissante(&pliste,annee-naissance);
             if(genre==1){
                 if(type==1){
                 n->data.h_conducteur++;
@@ -227,11 +234,14 @@ int run_age_data(char * nom_fichier){
                 }
                 else if(type==3){
                     n->data.f_pieton++;
-                }   
+                }
+                
+                
             } else {
                 n->data.nd++;
             }
-        }    
+        }
+       
     }
     if(pliste == NULL){
         printf("Le fichier est vide");
