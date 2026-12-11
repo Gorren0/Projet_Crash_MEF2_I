@@ -211,3 +211,4 @@ int run_year_data(char * nom_fichier){
             deroulement = 0;
         } 
     }
+}
