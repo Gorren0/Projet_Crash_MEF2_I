@@ -264,9 +264,9 @@ int run_age_data(char * nom_fichier){
 
         if(lire_oui_non("Souhaitez vous consulter les statistiques d'une tranche âge ? (O/N) :")){
             tranche=lire_entier_borne("De combien sont les tranches d'âge que vous souhaitez étudier ?", 1, age_maxi);
-            choix_comparaison=lire_entier_borne("\nSouhaitez vous voir les statistiques :\n             1 - De genre\n             2 - De type de victimes\n\nChoix :", 1,2);
-            choixf_genre=lire_entier_borne("\nQuel genre afficher :\n             1 - Femmes uniquement\n             2 - Hommes uniquement\n             3 - Les deux\n\nChoix :", 1,3);
-            choixf_type=lire_entier_borne("\nQuel type d'usager choisir :\n             1 - Conducteurs\n             2 - Passager:\n             3 - Pieton\n             4 - Tous\n\nChoix : ",1,4);
+            choix_comparaison=lire_entier_borne("\nSouhaitez vous voir les statistiques :\n             1 - De genre\n             2 - De type de victimes\n\nChoix", 1,2);
+            choixf_genre=lire_entier_borne("\nQuel genre afficher :\n             1 - Femmes uniquement\n             2 - Hommes uniquement\n             3 - Les deux\n\nChoix", 1,3);
+            choixf_type=lire_entier_borne("\nQuel type d'usager choisir :\n             1 - Conducteurs\n             2 - Passager:\n             3 - Pieton\n             4 - Tous\n\nChoix",1,4);
 
             printf("\n\n\n-----------|  Début de l'affichage pour tranche de %d ans  |-----------", tranche);
 
@@ -277,16 +277,11 @@ int run_age_data(char * nom_fichier){
                 }
                 AffichageStats(pliste,choix_comparaison,choixf_genre,choixf_type,i,fin);
             }
+            printf("\n\n-------------|  Fin de l'affichage pour tranche de %d ans  |-------------\n\n\n\n", tranche);
 
         } else {
-            printf("Sortie du programme.\n\n");
-            fclose(f);
-            libere_liste(&pliste);
-
-            return 0;
+            deroulement = 0;
         }
-    printf("\n\n-------------|  Fin de l'affichage pour tranche de %d ans  |-------------\n\n\n\n", tranche);
-
     }
 
         printf("Sortie du programme.\n\n");
