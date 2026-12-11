@@ -10,7 +10,7 @@ void meilleur_annee_mort(Annee year_Data[ANNEE_MAX]){
         }
     }
     meilleur_annee=meilleur_annee+2005;
-    printf("Meilleur annee en terme de mort %d avec %d\n", meilleur_annee,min_mort); 
+    printf("\nMeilleur annee en terme de mort %d avec %d\n", meilleur_annee,min_mort); 
 }
 
 void pire_annee_mort(Annee year_Data[ANNEE_MAX]){
@@ -23,7 +23,7 @@ void pire_annee_mort(Annee year_Data[ANNEE_MAX]){
         }
     }
     pire_annee=pire_annee+2005;
-    printf("Pire annee en terme de mort %d avec %d\n", pire_annee,max_mort); 
+    printf("Pire annee en terme de mort %d avec %d\n\n", pire_annee,max_mort); 
 }
 
 void meilleur_annee_accident(Annee year_Data[ANNEE_MAX]){
@@ -36,7 +36,7 @@ void meilleur_annee_accident(Annee year_Data[ANNEE_MAX]){
         }
     }
     meilleur_annee=meilleur_annee+2005;
-    printf("Meilleur annee en terme d'accident %d avec %d\n", meilleur_annee,min_acc); 
+    printf("\nMeilleur annee en terme d'accident %d avec %d\n", meilleur_annee,min_acc); 
 }
 
 void pire_annee_accident(Annee year_Data[ANNEE_MAX]){
@@ -49,7 +49,7 @@ void pire_annee_accident(Annee year_Data[ANNEE_MAX]){
         }
     }
     pire_annee=pire_annee+2005;
-    printf("Pire annee en terme d'accident %d avec %d\n", pire_annee,max_acc); 
+    printf("Pire annee en terme d'accident %d avec %d\n\n", pire_annee,max_acc); 
 }
 
 void meilleur_annee_petitbobo(Annee year_Data[ANNEE_MAX]){
@@ -62,7 +62,7 @@ void meilleur_annee_petitbobo(Annee year_Data[ANNEE_MAX]){
         }
     }
     meilleur_annee=meilleur_annee+2005;
-    printf("Meilleur annee en terme de blessés légers %d avec %d\n", meilleur_annee,min_petitbobo); 
+    printf("\nMeilleur annee en terme de blessés légers %d avec %d\n", meilleur_annee,min_petitbobo); 
 }
 
 void pire_annee_petitbobo(Annee year_Data[ANNEE_MAX]){
@@ -75,7 +75,7 @@ void pire_annee_petitbobo(Annee year_Data[ANNEE_MAX]){
         }
     }
     pire_annee=pire_annee+2005;
-    printf("Pire annee en terme de blessés légers %d avec %d\n", pire_annee,max_petitbobo); 
+    printf("Pire annee en terme de blessés légers %d avec %d\n\n", pire_annee,max_petitbobo); 
 }
 
 void meilleur_annee_grosbobo(Annee year_Data[ANNEE_MAX]){
@@ -88,7 +88,7 @@ void meilleur_annee_grosbobo(Annee year_Data[ANNEE_MAX]){
         }
     }
     meilleur_annee=meilleur_annee+2005;
-    printf("Meilleur annee en terme de blessés graves %d avec %d\n", meilleur_annee,min_grosbobo); 
+    printf("\nMeilleur annee en terme de blessés graves %d avec %d\n", meilleur_annee,min_grosbobo); 
 }
 
 void pire_annee_grosbobo(Annee year_Data[ANNEE_MAX]){
@@ -101,7 +101,7 @@ void pire_annee_grosbobo(Annee year_Data[ANNEE_MAX]){
         }
     }
     pire_annee=pire_annee+2005;
-    printf("Pire annee en terme de blessés graves %d avec %d\n", pire_annee,max_grosbobo); 
+    printf("Pire annee en terme de blessés graves %d avec %d\n\n", pire_annee,max_grosbobo); 
 }
 
 void meilleur_annee_indemne(Annee year_Data[ANNEE_MAX]){
@@ -114,7 +114,7 @@ void meilleur_annee_indemne(Annee year_Data[ANNEE_MAX]){
         }
     }
     meilleur_annee=meilleur_annee+2005;
-    printf("Meilleur annee en terme de personnne indemne %d avec %d\n", meilleur_annee,min_indemne); 
+    printf("\nMeilleur annee en terme de personnne indemne %d avec %d\n", meilleur_annee,min_indemne); 
 }
 
 void pire_annee_indemne(Annee year_Data[ANNEE_MAX]){
@@ -127,7 +127,7 @@ void pire_annee_indemne(Annee year_Data[ANNEE_MAX]){
         }
     }
     pire_annee=pire_annee+2005;
-    printf("Pire annee en terme de personne indemne %d avec %d\n", pire_annee,max_indemne); 
+    printf("Pire annee en terme de personne indemne %d avec %d\n\n", pire_annee,max_indemne); 
 }
 
 int run_year_data(char * nom_fichier){
@@ -172,7 +172,7 @@ int run_year_data(char * nom_fichier){
     int deroulement = 1;
     
     while(deroulement){
-        choix=lire_entier_borne("Souhaitez vous consulter les statistiques d'une année ? (1)\nSouhaitez vous consulter les pires et meilleurs statistiques du document ? (2) \nChoix : " ,1,2);
+        choix=lire_entier_borne("Souhaitez vous consulter les statistiques d'une année ? (1)\nSouhaitez vous consulter les pires et meilleurs statistiques du document ? (2) \nSortir du programme ? (3)\nChoix : " ,1,3);
         if(choix==1){
             annee=lire_entier_borne("\nQuelle année afficher (2005-2024) ? : " ,2005,2024);
             printf("\n--------- Statistiques de l'année %d ------------\n", annee);
@@ -189,17 +189,25 @@ int run_year_data(char * nom_fichier){
                 meilleur_annee_mort(year_Data);
                 pire_annee_mort(year_Data);
             }
+            if(choix_cate==2){
+                meilleur_annee_grosbobo(year_Data);
+                pire_annee_grosbobo(year_Data);
+            }
+            if(choix_cate==3){
+                meilleur_annee_petitbobo(year_Data);
+                pire_annee_petitbobo(year_Data);
+            }
+            if(choix_cate==4){
+                meilleur_annee_indemne(year_Data);
+                pire_annee_indemne(year_Data);
+            }
+            if(choix_cate==5){
+                meilleur_annee_accident(year_Data);
+                pire_annee_accident(year_Data);
+            }
         }
-        else {
-            printf("\nSortie du programme");
+        else if(choix==3){
+            printf("\nSortie du programme\n");
             deroulement = 0;
         } 
     }
-    
-
-    
-    
-    
-    fclose(f);
-    return 0;
-}
