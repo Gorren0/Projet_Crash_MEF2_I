@@ -145,7 +145,7 @@ int run_year_data(char * nom_fichier){
     char temps[1000];
     FILE*f = fopen(nom_fichier,"r");
     if(f == NULL){
-        printf("erreur");
+        printf("erreur\n");
         exit(5);
     }
     
