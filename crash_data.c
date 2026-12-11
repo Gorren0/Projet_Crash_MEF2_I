@@ -1,44 +1,8 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#define AGE_MAX 120
-
-typedef struct{
-    int type;
-    int genre;
-    int age;
-    int gravite;
-} Victime;
-
-typedef struct chainon{
-    Victime v;
-    struct chainon* suivant;
-} Chainon; 
-
-typedef struct lvehicule{
-    int purpose;
-    int id_vehi;
-    Chainon* victimes;
-    struct lvehicule* suivant;
-} Lvehicule;
-
-typedef struct{
-    int annee;
-    int id_acc;
-    Lvehicule* vehicules;
-} Accident;
-
-typedef struct arbre{
-    Accident acdt;
-    struct arbre* fg;
-    struct arbre* fd;
-    int eq;
-} Arbre;
+#include "main.h"
 
 int min1(int a, int b){
     return (a > b) ? b:a;
 }
-
 
 int min2(int a,int b,int c){
     if(a <= b && a <= c){
@@ -124,7 +88,6 @@ Arbre* equilibre(Arbre* a){
     return a;
 }
 
-
 Arbre* creationAVL(int annee, int id){
     Arbre* a = malloc(sizeof(Arbre));
     if(a == NULL){
@@ -181,8 +144,7 @@ Lvehicule* creationVehicule(int vehicule_id, int purpose){
     return n;
 }
 
-Lvehicule* insertionVehiculeEtVictime(Lvehicule* Vliste, int vehicule_id, int purpose, Victime vic)
-{
+Lvehicule* insertionVehiculeEtVictime(Lvehicule* Vliste, int vehicule_id, int purpose, Victime vic){
     if(Vliste == NULL || vehicule_id < Vliste->id_vehi){
         Lvehicule* n = creationVehicule(vehicule_id, purpose);
         n->victimes = insertionVictime(n->victimes, vic);
@@ -318,7 +280,6 @@ void texteAfficherGenre(int genre, char* texte){
     }
 }
 
-
 void texteAfficherType(int type, int genre,char* texte){
     if(genre == 1){
         if(type == 1){
@@ -413,8 +374,8 @@ void liberer_tout(Arbre** a){
 
 }
 
-int main(){
-    FILE*f = fopen("sample1.txt","r");
+int run_crash_data(char * nom_fichier){
+    FILE*f = fopen(nom_fichier,"r");
     if(f == NULL){
         printf("erreur1");
         exit(1); 
@@ -466,26 +427,14 @@ int main(){
    
 
      while(deroulement){
-             do{
-            printf("Souhaitez vous consulter le récapitulatif d'un crash? (O/N) : ");
-            scanf(" %c", &c);
-     }while(c != 'O' && c != 'o' && c != 'N' && c != 'n');
 
-
-
-     if(c == 'O' || c == 'o'){
+     if(lire_oui_non("Souhaitez vous consulter le récapitulatif d'un crash? (O/N) : ")){
             int estla = 0;
             while(!estla){
-                do{
-                    printf("En quelle annee c'est passé le crash que vous souhaitez consulter : ");
-                    scanf("%d",&choix_annee);
-                } while(choix_annee > 2024 || choix_annee < 2005);
-
-                do{
-                    printf("Saisissez l'id du crash que vous souhaitez consulter : ");
-                    scanf("%d",&choix_id);
-                }while(choix_id < 0);
-
+                choix_annee=lire_entier_borne("En quelle annee c'est passé le crash que vous souhaitez consulter : ",2005,2024);
+                
+                choix_id=lire_entier_borne("aisissez l'id du crash que vous souhaitez consulter :" ,0,99999999);
+                
                 estla = rechercheNoeud(data,choix_annee,choix_id);
                 if(!estla){
                     printf("\nCe crash n'existe pas\n\n");
