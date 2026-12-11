@@ -174,7 +174,7 @@ int run_year_data(char * nom_fichier){
     while(deroulement){
         choix=lire_entier_borne("Souhaitez vous : \n  1 - Consulter les statistiques d'une année  \n  2 - Consulter les pires et meilleurs années du document\n  3 - Sortir du programme\n\n Choix" ,1,3);
         if(choix==1){
-            annee=lire_entier_borne("\nQuelle année afficher (2005-2024) ? : " ,2005,2024);
+            annee=lire_entier_borne("\nQuelle année afficher (2005-2024)" ,2005,2024);
             printf("\n--------- Statistiques de l'année %d ------------\n", annee);
             printf("\n  - Nombre de crash : %d", year_Data[annee-2005].nb_crash);
             printf("\n  - Nombre de victimes indemnes : %d", year_Data[annee-2005].gravite_indemne);
