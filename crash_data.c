@@ -431,13 +431,13 @@ int run_crash_data(char * nom_fichier){
      if(lire_oui_non("Souhaitez vous consulter le récapitulatif d'un crash? (O/N) : ")){
             int estla = 0;
             while(!estla){
-                choix_annee=lire_entier_borne("En quelle annee c'est passé le crash que vous souhaitez consulter : ",2005,2024);
+                choix_annee=lire_entier_borne("En quelle annee c'est passé le crash que vous souhaitez consulter",2005,2024);
                 
-                choix_id=lire_entier_borne("aisissez l'id du crash que vous souhaitez consulter :" ,0,99999999);
+                choix_id=lire_entier_borne("Saisissez l'id du crash que vous souhaitez consulter" ,0,99999999);
                 
                 estla = rechercheNoeud(data,choix_annee,choix_id);
                 if(!estla){
-                    printf("\nCe crash n'existe pas\n\n");
+                    printf("\nCe crash n'existe pas\n\n\n");
                 }
             }  
             
