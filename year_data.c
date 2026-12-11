@@ -172,7 +172,7 @@ int run_year_data(char * nom_fichier){
     int deroulement = 1;
     
     while(deroulement){
-        choix=lire_entier_borne("Souhaitez vous consulter les statistiques d'une année ? (1)\nSouhaitez vous consulter les pires et meilleurs statistiques du document ? (2) \nSortir du programme ? (3)\nChoix : " ,1,3);
+        choix=lire_entier_borne("Souhaitez vous : \n  1 - Consulter les statistiques d'une année  \n  2 - Consulter les pires et meilleurs années du document\n  3 - Sortir du programme\n\n Choix" ,1,3);
         if(choix==1){
             annee=lire_entier_borne("\nQuelle année afficher (2005-2024) ? : " ,2005,2024);
             printf("\n--------- Statistiques de l'année %d ------------\n", annee);
@@ -184,7 +184,7 @@ int run_year_data(char * nom_fichier){
             printf("\n\n----------------------------------------------------\n");
         } 
         else if(choix==2){
-            choix_cate=lire_entier_borne("\nMeilleur/Pire statistiques pour : \n  - Nombre de mort ? (1)\n  - Nombre de blessés graves ? (2)\n  - Nombre de blessés légers ? (3)\n  - Nombre de personnes indemne ? (4)\n  - Nombre d'accidents ? (5)\n" ,1,5);
+            choix_cate=lire_entier_borne("\nMeilleur/Pire statistiques pour : \n  1 - Nombre de morts \n  2 - Nombre de blessés graves  \n  3 - Nombre de blessés légers  \n  4 - Nombre de personnes indemne  \n  5 - Nombre d'accidents  \n\nChoix" ,1,5);
             if(choix_cate==1){
                 meilleur_annee_mort(year_Data);
                 pire_annee_mort(year_Data);
