@@ -1,6 +1,6 @@
 #include "main.h"
 
-void meilleur_annee_mort(Annee year_Data[ANNEE_MAX]){//fonctions qui affiche la meilleur oou pire année en parcourant le tableau
+void meilleur_annee_mort(Annee year_Data[ANNEE_MAX]){//fonctions qui affiche la meilleur ou pire année en parcourant le tableau
     int min_mort=year_Data[0].gravite_mort;
     int meilleur_annee=0;
     for(int i=0;i<ANNEE_MAX;i++){
@@ -138,7 +138,7 @@ int run_year_data(char * nom_fichier){
     a.gravite_grosbobo=0;
     a.gravite_petitbobo=0;
     Annee year_Data[ANNEE_MAX];
-    for(int i=0; i<ANNEE_MAX ;i++){//intialise toutes les cases avec des champs = 0;
+    for(int i=0; i<ANNEE_MAX ;i++){//intialise toutes les cases avec des champs = 0
         year_Data[i]=a;
     }
     
