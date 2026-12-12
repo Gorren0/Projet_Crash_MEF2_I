@@ -1,10 +1,10 @@
 #include "main.h"
 
-int min1(int a, int b){
+int min1(int a, int b){   //ensemble de fonction  utle pour faire les rotations de l'AVL tout en gardant le bon équilibre(eq)
     return (a > b) ? b:a;
 }
 
-int min2(int a,int b,int c){
+int min2(int a,int b,int c){//idem
     if(a <= b && a <= c){
         return a;
     } else if(b <= a && b <= c){
@@ -14,11 +14,11 @@ int min2(int a,int b,int c){
     }
 }
 
-int max1(int a,int b){
+int max1(int a,int b){ //idem
     return (a > b) ? a:b;
 }
 
-int max2(int a,int b,int c){
+int max2(int a,int b,int c){//ide
     if(a >= b && a >= c){
         return a;
     } else if(b >= a && b >= c){
@@ -28,7 +28,7 @@ int max2(int a,int b,int c){
     }
 }
 
-Arbre* RD(Arbre* a){
+Arbre* RD(Arbre* a){ //rotation droite
     Arbre* pivot = a->fg;
     a->fg = pivot->fd;
     pivot->fd = a;
@@ -42,7 +42,7 @@ Arbre* RD(Arbre* a){
     return pivot;
 }
 
-Arbre* RG(Arbre* a){
+Arbre* RG(Arbre* a){//rotation gauche
     Arbre* pivot = a->fd;
     a->fd = pivot->fg;
     pivot->fg = a;
@@ -56,21 +56,21 @@ Arbre* RG(Arbre* a){
     return pivot;
 }
 
-Arbre* DRD(Arbre* a){
+Arbre* DRD(Arbre* a){//double rotation droite
     a->fg = RG(a->fg);
     a = RD(a);
 
     return a;
 }
 
-Arbre* DRG(Arbre* a){
+Arbre* DRG(Arbre* a){//double rotation gauche 
     a->fd = RD(a->fd);
     a = RG(a);
 
     return a;
 }
 
-Arbre* equilibre(Arbre* a){
+Arbre* equilibre(Arbre* a){ //fonction d'equilibre (tres tres importante pur l'avl et qui nous a poser beaucoup de probleme)
     if(a->eq == -2){
         if(a->fg->eq == 1 || a->fg->eq == 0){
             a = DRD(a);
@@ -88,7 +88,7 @@ Arbre* equilibre(Arbre* a){
     return a;
 }
 
-Arbre* creationAVL(int annee, int id){
+Arbre* creationAVL(int annee, int id){  
     Arbre* a = malloc(sizeof(Arbre));
     if(a == NULL){
         exit(6);
@@ -106,7 +106,7 @@ Arbre* creationAVL(int annee, int id){
 }
 
 
-Chainon* creationVictime(Victime vic){
+Chainon* creationVictime(Victime vic){ //rempli les infos dans un chainon sur une victime en fonction des infos de cette victime
     Chainon* n = malloc(sizeof(Chainon));
     if(n == NULL){
         printf("\n\n\n\n\nErreur de malloc\n\n\n\n");
@@ -122,7 +122,7 @@ Chainon* creationVictime(Victime vic){
     return n;
 }
 
-Chainon* insertionVictime(Chainon* LVictime, Victime vic){
+Chainon* insertionVictime(Chainon* LVictime, Victime vic){ //insert les chainon de vicime dans une liste chainée de victime
     Chainon* n = creationVictime(vic);
     if(LVictime == NULL){
         return n;
@@ -131,7 +131,7 @@ Chainon* insertionVictime(Chainon* LVictime, Victime vic){
     return n;
 }
 
-Lvehicule* creationVehicule(int vehicule_id, int purpose){
+Lvehicule* creationVehicule(int vehicule_id, int purpose){ //rempli les infos dans un chainon sur un vehicule en fonction de l'id du vvehicule et la raison pour laquelle il était sur la route
     Lvehicule* n = malloc(sizeof(Lvehicule));
         if(n == NULL){
         exit(13);
@@ -144,7 +144,7 @@ Lvehicule* creationVehicule(int vehicule_id, int purpose){
     return n;
 }
 
-Lvehicule* insertionVehiculeEtVictime(Lvehicule* Vliste, int vehicule_id, int purpose, Victime vic){
+Lvehicule* insertionVehiculeEtVictime(Lvehicule* Vliste, int vehicule_id, int purpose, Victime vic){ //articule les deux fonction précédente pour avoir chaque victime dans le bon vehicule
     if(Vliste == NULL || vehicule_id < Vliste->id_vehi){
         Lvehicule* n = creationVehicule(vehicule_id, purpose);
         n->victimes = insertionVictime(n->victimes, vic);
@@ -152,17 +152,17 @@ Lvehicule* insertionVehiculeEtVictime(Lvehicule* Vliste, int vehicule_id, int pu
         return n;
     }
 
-    if(Vliste->id_vehi == vehicule_id){
+    if(Vliste->id_vehi == vehicule_id){ //si le vehicule existe déjà, on ajoute la victime à la liste de victimes de ce vehicule
         Vliste->victimes = insertionVictime(Vliste->victimes, vic);
         return Vliste;
     }
 
     Lvehicule* p = Vliste;
-    while (p->suivant != NULL && p->suivant->id_vehi < vehicule_id){
+    while (p->suivant != NULL && p->suivant->id_vehi < vehicule_id){//parcourt la liste chainée de vehicule pour trouver le bon emplacement pour le nouveau vehicule 
         p = p->suivant;
     }
     
-    if(p->suivant != NULL && p->suivant->id_vehi == vehicule_id){
+    if(p->suivant != NULL && p->suivant->id_vehi == vehicule_id){//ajoute la victime à la liste de victimes de ce vehicule
         p->suivant->victimes = insertionVictime(p->suivant->victimes, vic);
     } else{
         Lvehicule* n = creationVehicule(vehicule_id, purpose);
@@ -174,7 +174,7 @@ Lvehicule* insertionVehiculeEtVictime(Lvehicule* Vliste, int vehicule_id, int pu
     return Vliste;
 }
 
-Arbre* ajouter(Arbre* a, int vehicule_id, int purpose, Victime vic){
+Arbre* ajouter(Arbre* a, int vehicule_id, int purpose, Victime vic){//ajoute un vehicule et une victime à l'arbre (utile pour insertionAVL)
     a->acdt.vehicules = insertionVehiculeEtVictime(a->acdt.vehicules,vehicule_id,purpose,vic);
     return a;
 }
@@ -188,14 +188,14 @@ Arbre* insertionAVL(Arbre* a, int annee, int crash_id, int vehicule_id, Victime 
     }
     if(annee < a->acdt.annee){
         a->fg = insertionAVL(a->fg,annee,crash_id,vehicule_id,v,purpose,h);
-        *(h) = -*(h);
+        *(h) = -*(h); //si on va à gauche, on inverse le signe de h 
     } else if(annee > a->acdt.annee){
        
         a->fd = insertionAVL(a->fd,annee,crash_id,vehicule_id,v,purpose,h);
     } else {
         if(crash_id < a->acdt.id_acc){      
             a->fg = insertionAVL(a->fg,annee,crash_id,vehicule_id,v,purpose,h);
-            *(h) = -*(h);
+            *(h) = -*(h);//idem
         } else if(crash_id > a->acdt.id_acc){
             a->fd = insertionAVL(a->fd,annee,crash_id,vehicule_id,v,purpose,h);
         } else {
@@ -228,7 +228,7 @@ void afficheInfixe(Arbre * a){
 }
 
 
-int rechercheNoeud(Arbre *a,int annee, int crash_id){
+int rechercheNoeud(Arbre *a,int annee, int crash_id){//permet de savoir si un crash existe dans l'arbre ou non
     if(a == NULL){
         return 0;
     }
@@ -248,7 +248,7 @@ int rechercheNoeud(Arbre *a,int annee, int crash_id){
 
 }
 
-Arbre* affectationNoeud(Arbre* a, int annee, int crash_id){
+Arbre* affectationNoeud(Arbre* a, int annee, int crash_id){//on affecte le le crash au bon noeud
     if(a == NULL){
         exit(20);
     }
@@ -270,7 +270,7 @@ Arbre* affectationNoeud(Arbre* a, int annee, int crash_id){
 }
 
 
-void texteAfficherGenre(int genre, char* texte){
+void texteAfficherGenre(int genre, char* texte){//plusieurs fonction d'affichage
     if(genre == 1){
         strcpy(texte, "Homme");
     } else if(genre == 2){
@@ -280,7 +280,7 @@ void texteAfficherGenre(int genre, char* texte){
     }
 }
 
-void texteAfficherType(int type, int genre,char* texte){
+void texteAfficherType(int type, int genre,char* texte){//change le txt si la personne est uun h ou une f
     if(genre == 1){
         if(type == 1){
             strcpy(texte, "Conducteur");
@@ -338,7 +338,7 @@ void texteAfficherRaison(int purpose, char* texte){
     }
 }
 
-void libere_victimes(Chainon** victimes){
+void libere_victimes(Chainon** victimes){//fonction pour liberer la mémoire allouée (idem pour les 2 suivantes)
     Chainon* p = *(victimes);
 
     while(p!=NULL){
@@ -374,13 +374,13 @@ void liberer_tout(Arbre** a){
 
 }
 
-int run_crash_data(char * nom_fichier){
+int run_crash_data(char * nom_fichier){//lancer le programme et le fichier .csv
     FILE*f = fopen(nom_fichier,"r");
     if(f == NULL){
         printf("erreur1");
         exit(1); 
     }
-    char tmp[1000];
+    char tmp[1000];//toutes les variables à stocker du fichier csv
     int type;
     int severite;
     int purpose;
@@ -401,7 +401,7 @@ int run_crash_data(char * nom_fichier){
     Victime Vtemp = {0};
     int test;
 
-    fgets(tmp,999,f);
+    fgets(tmp,999,f);//enleve la 1ere ligne car inutile
     while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee,&collision_id,&vehicule_id,&temp,&type,&severite,&genre,&naissance,&purpose)==9){
         if(annee-naissance < AGE_MAX && annee-naissance >= 0){
             
@@ -409,7 +409,7 @@ int run_crash_data(char * nom_fichier){
             Vtemp.genre = genre;
             Vtemp.age = annee-naissance;
             Vtemp.gravite = severite;
-            data = insertionAVL(data, annee, collision_id, vehicule_id, Vtemp, purpose, &h);
+            data = insertionAVL(data, annee, collision_id, vehicule_id, Vtemp, purpose, &h);//stockage de toute les infos de chaque ligne
        }
 
     }
@@ -431,7 +431,7 @@ int run_crash_data(char * nom_fichier){
      if(lire_oui_non("Souhaitez vous consulter le récapitulatif d'un crash? (O/N) : ")){
             int estla = 0;
             while(!estla){
-                choix_annee=lire_entier_borne("En quelle annee c'est passé le crash que vous souhaitez consulter",2005,2024);
+                choix_annee=lire_entier_borne("En quelle annee c'est passé le crash que vous souhaitez consulter",2005,2024);//fonction de verif_respons
                 
                 choix_id=lire_entier_borne("Saisissez l'id du crash que vous souhaitez consulter" ,0,99999999);
                 
@@ -460,7 +460,7 @@ int run_crash_data(char * nom_fichier){
                 while(pvic != NULL){
                     printf("\n------------Victime n°%d------------\n", i);
 
-                    texteAfficherType(pvic->v.type, pvic->v.genre, texte);
+                    texteAfficherType(pvic->v.type, pvic->v.genre, texte);//on affiche chacune des infos des victimes stocker precedement
                     printf("   - Type : %s\n", texte);
 
                     printf("   - Age : %d\n", pvic->v.age);
