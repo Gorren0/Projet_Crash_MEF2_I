@@ -144,15 +144,15 @@ Lvehicule* creationVehicule(int vehicule_id, int purpose){ //rempli les infos da
     return n;
 }
 
-Lvehicule* insertionVehiculeEtVictime(Lvehicule* Vliste, int vehicule_id, int purpose, Victime vic){ //articule les deux fonction précédente pour avoir chaque victime dans le bon vehicule
-    if(Vliste == NULL || vehicule_id < Vliste->id_vehi){
+Lvehicule* insertionVehiculeEtVictime(Lvehicule* Vliste, int vehicule_id, int purpose, Victime vic){ //articule les deux fonction précédente pour avoir chaque victime dans le bon vehicule, les véhicules sont rangés par ordre croissant en fonction de l'id
+    if(Vliste == NULL || vehicule_id < Vliste->id_vehi){ //cas où est la liste est vide ou si le véhicule est rajouté au début 
         Lvehicule* n = creationVehicule(vehicule_id, purpose);
         n->victimes = insertionVictime(n->victimes, vic);
         n->suivant = Vliste;
         return n;
     }
 
-    if(Vliste->id_vehi == vehicule_id){ //si le vehicule existe déjà, on ajoute la victime à la liste de victimes de ce vehicule
+    if(Vliste->id_vehi == vehicule_id){ //si le vehicule est déjà le premier chainon, on ajoute la victime à ce vehicule
         Vliste->victimes = insertionVictime(Vliste->victimes, vic);
         return Vliste;
     }
@@ -162,9 +162,9 @@ Lvehicule* insertionVehiculeEtVictime(Lvehicule* Vliste, int vehicule_id, int pu
         p = p->suivant;
     }
     
-    if(p->suivant != NULL && p->suivant->id_vehi == vehicule_id){//ajoute la victime à la liste de victimes de ce vehicule
+    if(p->suivant != NULL && p->suivant->id_vehi == vehicule_id){//cas où le véhicule exsite déjà dans le chainon suivant, on rajoute la victime dedans 
         p->suivant->victimes = insertionVictime(p->suivant->victimes, vic);
-    } else{
+    } else{//rajout à la fin ou entre deux chainons
         Lvehicule* n = creationVehicule(vehicule_id, purpose);
         n->victimes = insertionVictime(n->victimes, vic);
         n->suivant = p->suivant;
@@ -179,7 +179,7 @@ Arbre* ajouter(Arbre* a, int vehicule_id, int purpose, Victime vic){//ajoute un 
     return a;
 }
 
-Arbre* insertionAVL(Arbre* a, int annee, int crash_id, int vehicule_id, Victime v, int purpose, int* h){
+Arbre* insertionAVL(Arbre* a, int annee, int crash_id, int vehicule_id, Victime v, int purpose, int* h){//On regarde l'année puis on fait de meme avec l'id
     if(a == NULL){
         *(h) = 1;
         Arbre* n = creationAVL(annee, crash_id);
@@ -218,15 +218,6 @@ Arbre* insertionAVL(Arbre* a, int annee, int crash_id, int vehicule_id, Victime 
     return a;
 }
 
-void afficheInfixe(Arbre * a){
-    if(a!=NULL){
-        afficheInfixe(a->fg);
-        printf(" annnee : %d  id: %d eq : %d \n", a->acdt.annee, a->acdt.id_acc, a->eq);
-        afficheInfixe(a->fd);
-    }
-
-}
-
 
 int rechercheNoeud(Arbre *a,int annee, int crash_id){//permet de savoir si un crash existe dans l'arbre ou non
     if(a == NULL){
@@ -248,7 +239,7 @@ int rechercheNoeud(Arbre *a,int annee, int crash_id){//permet de savoir si un cr
 
 }
 
-Arbre* affectationNoeud(Arbre* a, int annee, int crash_id){//on affecte le le crash au bon noeud
+Arbre* affectationNoeud(Arbre* a, int annee, int crash_id){//on affecte le le crash au bon noeud pour pouvoir afficher les infos
     if(a == NULL){
         exit(20);
     }
