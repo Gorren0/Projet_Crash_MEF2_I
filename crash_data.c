@@ -233,14 +233,14 @@ int rechercheNoeud(Arbre *a,int annee, int crash_id){
         return 0;
     }
     if(annee < a->acdt.annee){
-        rechercheNoeud(a->fg,annee,crash_id);
+        return rechercheNoeud(a->fg,annee,crash_id);
     }else if (annee > a->acdt.annee){
-        rechercheNoeud(a->fd,annee,crash_id);
+        return rechercheNoeud(a->fd,annee,crash_id);
     } else {
         if(crash_id < a->acdt.id_acc){
-            rechercheNoeud(a->fg,annee,crash_id);
+            return rechercheNoeud(a->fg,annee,crash_id);
         }else if (crash_id >a->acdt.id_acc){
-             rechercheNoeud(a->fd,annee,crash_id);
+             return rechercheNoeud(a->fd,annee,crash_id);
         } else {
             return 1;
         }
@@ -254,14 +254,14 @@ Arbre* affectationNoeud(Arbre* a, int annee, int crash_id){
     }
 
     if(annee < a->acdt.annee){
-        affectationNoeud(a->fg,annee,crash_id);
+        return affectationNoeud(a->fg,annee,crash_id);
     }else if (annee > a->acdt.annee){
-        affectationNoeud(a->fd,annee,crash_id);
+        return affectationNoeud(a->fd,annee,crash_id);
     } else {
         if(crash_id < a->acdt.id_acc){
-            affectationNoeud(a->fg,annee,crash_id);
+            return affectationNoeud(a->fg,annee,crash_id);
         }else if (crash_id >a->acdt.id_acc){
-            affectationNoeud(a->fd,annee,crash_id);
+            return affectationNoeud(a->fd,annee,crash_id);
         } else {
             return a;
         }
