@@ -1,6 +1,6 @@
 #include "main.h"
 
-int min1(int a, int b){   //ensemble de fonction  utle pour faire les rotations de l'AVL tout en gardant le bon équilibre(eq)
+int min1(int a, int b){   //ensemble de fonction  utile pour faire les rotations de l'AVL tout en gardant le bon équilibre(eq)
     return (a > b) ? b:a;
 }
 
@@ -106,7 +106,7 @@ Arbre* creationAVL(int annee, int id){
 }
 
 
-Chainon* creationVictime(Victime vic){ //rempli les infos dans un chainon sur une victime en fonction des infos de cette victime
+Chainon* creationVictime(Victime vic){ //rempli les infos dans un chainons sur une victime en fonction des infos de cette victime
     Chainon* n = malloc(sizeof(Chainon));
     if(n == NULL){
         printf("\n\n\n\n\nErreur de malloc\n\n\n\n");
@@ -122,7 +122,7 @@ Chainon* creationVictime(Victime vic){ //rempli les infos dans un chainon sur un
     return n;
 }
 
-Chainon* insertionVictime(Chainon* LVictime, Victime vic){ //insert les chainon de vicime dans une liste chainée de victime
+Chainon* insertionVictime(Chainon* LVictime, Victime vic){ //insert les chainons de vicime dans une liste chainée de victime
     Chainon* n = creationVictime(vic);
     if(LVictime == NULL){
         return n;
@@ -271,7 +271,7 @@ void texteAfficherGenre(int genre, char* texte){//plusieurs fonction d'affichage
     }
 }
 
-void texteAfficherType(int type, int genre,char* texte){//change le txt si la personne est uun h ou une f
+void texteAfficherType(int type, int genre,char* texte){//change le txt si la personne est un h ou une f
     if(genre == 1){
         if(type == 1){
             strcpy(texte, "Conducteur");
