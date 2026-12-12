@@ -1,6 +1,6 @@
 #include "main.h"
 
-void meilleur_annee_mort(Annee year_Data[ANNEE_MAX]){
+void meilleur_annee_mort(Annee year_Data[ANNEE_MAX]){//fonctions qui affiche la meilleur oou pire année en parcourant le tableau
     int min_mort=year_Data[0].gravite_mort;
     int meilleur_annee=0;
     for(int i=0;i<ANNEE_MAX;i++){
@@ -138,8 +138,10 @@ int run_year_data(char * nom_fichier){
     a.gravite_grosbobo=0;
     a.gravite_petitbobo=0;
     Annee year_Data[ANNEE_MAX];
-    for(int i=0; i<ANNEE_MAX ;i++){
-        year_Data[i]=a;}
+    for(int i=0; i<ANNEE_MAX ;i++){//intialise toutes les cases avec des champs = 0;
+        year_Data[i]=a;
+    }
+    
     int annee, collision_id, tmp, tmp_gravite;
     char temps[1000];
     FILE*f = fopen(nom_fichier,"r");
@@ -160,7 +162,7 @@ int run_year_data(char * nom_fichier){
                 year_Data[annee-2005].gravite_petitbobo++;
         }
             
-        if(year_Data[annee-2005].nb_crash < collision_id){
+        if(year_Data[annee-2005].nb_crash < collision_id){//pour avoir le nombre de crash on cherche le collision_id le plus grand dans l'année en question
                 year_Data[annee-2005].nb_crash = collision_id;
         }
                
@@ -170,7 +172,7 @@ int run_year_data(char * nom_fichier){
     int choix_cate;
     int deroulement = 1;
     
-    while(deroulement){
+    while(deroulement){//affichage 
         choix=lire_entier_borne("\n\nSouhaitez vous : \n  1 - Consulter les statistiques d'une année  \n  2 - Consulter les pires et meilleurs années du document\n  3 - Sortir du programme\n\n Choix" ,1,3);
         if(choix==1){
             annee=lire_entier_borne("\nQuelle année afficher (2005-2024)" ,2005,2024);
