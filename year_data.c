@@ -206,8 +206,11 @@ int run_year_data(char * nom_fichier){
             }
         }
         else if(choix==3){
-            printf("\nSortie du programme\n");
             deroulement = 0;
         } 
     }
+
+    printf("\nSortie du programme\n");
+    fclose(f);
+    return 0;
 }
