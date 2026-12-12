@@ -121,7 +121,12 @@ void AffichageStats(Chainonage* pliste, int comparaison, int filtre_genre, int f
     }
 
     printf("\n========================================================================");
-    printf("\n------------------------|  Entre %d et %d ans  |------------------------\n", min, max);
+    if(min != max){
+        printf("\n------------------------|  Entre %d et %d ans  |------------------------\n", min, max);
+    } else {
+        printf("\n------------------------|  Victimes de %d ans  |------------------------\n", min);
+    }
+    
     if(p == NULL || p->age > max){
         printf("\n         Aucune donnée n'est disponible pour cette tranche d'âge\n\n");
         return;
